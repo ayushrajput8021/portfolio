@@ -21,12 +21,12 @@ function scrollTo(id: string) {
 
 export default function HeroSection() {
 	const { resolvedTheme } = useTheme();
-	const [color, setColor] = useState('#22d3ee');
+	const [color, setColor] = useState('#ededed');
 	const sectionRef = useTrackSection({ sectionId: SectionId.HERO });
 
 	useEffect(() => {
-		// Accent particles in dark, dimmed cyan in light for contrast.
-		setColor(resolvedTheme === 'dark' ? '#22d3ee' : '#0e7490');
+		// Monochrome particles: light on dark, dark on light.
+		setColor(resolvedTheme === 'dark' ? '#ededed' : '#171717');
 	}, [resolvedTheme]);
 
 	return (

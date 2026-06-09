@@ -22,16 +22,16 @@
 		--destructive-foreground: 0 0% 98%;
 		--border: 0 0% 89.8%;
 		--input: 0 0% 89.8%;
-		--ring: 188 95% 43%;
-		/* Brand accent — electric cyan -> blue */
-		--brand: 188 95% 43%;
-		--brand-2: 217 91% 55%;
+		--ring: 0 0% 20%;
+		/* Brand accent — monochrome (near-black -> grey) */
+		--brand: 0 0% 9%;
+		--brand-2: 0 0% 40%;
 		--brand-foreground: 0 0% 100%;
-		--chart-1: 12 76% 61%;
-		--chart-2: 173 58% 39%;
-		--chart-3: 197 37% 24%;
-		--chart-4: 43 74% 66%;
-		--chart-5: 27 87% 67%;
+		--chart-1: 0 0% 9%;
+		--chart-2: 0 0% 30%;
+		--chart-3: 0 0% 45%;
+		--chart-4: 0 0% 60%;
+		--chart-5: 0 0% 75%;
 		--radius: 0.5rem;
 	}
 	.dark {
@@ -53,16 +53,16 @@
 		--destructive-foreground: 0 0% 98%;
 		--border: 0 0% 16%;
 		--input: 0 0% 16%;
-		--ring: 188 95% 55%;
-		/* Brand accent — brighter on dark */
-		--brand: 188 95% 55%;
-		--brand-2: 217 91% 60%;
+		--ring: 0 0% 80%;
+		/* Brand accent — monochrome (near-white -> grey on dark) */
+		--brand: 0 0% 92%;
+		--brand-2: 0 0% 58%;
 		--brand-foreground: 0 0% 4%;
-		--chart-1: 188 95% 55%;
-		--chart-2: 217 91% 60%;
-		--chart-3: 160 70% 50%;
-		--chart-4: 280 65% 65%;
-		--chart-5: 340 75% 60%;
+		--chart-1: 0 0% 92%;
+		--chart-2: 0 0% 68%;
+		--chart-3: 0 0% 50%;
+		--chart-4: 0 0% 36%;
+		--chart-5: 0 0% 24%;
 	}
 }
 

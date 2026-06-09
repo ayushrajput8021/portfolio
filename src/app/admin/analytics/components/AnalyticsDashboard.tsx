@@ -47,17 +47,17 @@ ChartJS.register(
 	Filler
 );
 
-const BRAND = 'hsl(188, 95%, 48%)';
-const BRAND_2 = 'hsl(217, 91%, 58%)';
+const BRAND = 'hsl(0, 0%, 62%)';
+const BRAND_2 = 'hsl(0, 0%, 42%)';
 const PALETTE = [
-	'hsl(188, 95%, 48%)',
-	'hsl(217, 91%, 58%)',
-	'hsl(262, 83%, 62%)',
-	'hsl(330, 81%, 60%)',
-	'hsl(43, 96%, 56%)',
-	'hsl(160, 84%, 45%)',
-	'hsl(20, 90%, 58%)',
-	'hsl(280, 70%, 60%)',
+	'hsl(0, 0%, 88%)',
+	'hsl(0, 0%, 70%)',
+	'hsl(0, 0%, 54%)',
+	'hsl(0, 0%, 40%)',
+	'hsl(0, 0%, 78%)',
+	'hsl(0, 0%, 60%)',
+	'hsl(0, 0%, 46%)',
+	'hsl(0, 0%, 32%)',
 ];
 
 const RANGES: { value: DateRange; label: string }[] = [
@@ -214,7 +214,7 @@ function DashboardBody({ metrics }: { metrics: ComputedMetrics }) {
 				label: 'Sessions',
 				data: metrics.sessionsByDay.map((d) => d.count),
 				borderColor: BRAND,
-				backgroundColor: 'hsla(188, 95%, 48%, 0.15)',
+				backgroundColor: 'hsla(0, 0%, 62%, 0.15)',
 				fill: true,
 				tension: 0.35,
 				pointRadius: 3,

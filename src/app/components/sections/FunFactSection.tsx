@@ -48,8 +48,8 @@ export default function FunFactSection() {
                 rounded-full text-sm font-medium
                 ${
 									theme === 'light'
-										? 'bg-blue-100 text-blue-600'
-										: 'bg-blue-950/50 text-blue-300 border border-blue-900/50'
+										? 'bg-secondary text-foreground'
+										: 'bg-secondary text-foreground border border-border'
 								}
                 group-hover:scale-105 transition-all duration-300`}
 					>

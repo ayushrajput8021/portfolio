@@ -134,7 +134,7 @@ export default function ProjectList({
 										<Badge
 											className={`text-xs ${
 												project.isFeatured
-													? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
+													? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
 													: 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
 											}`}
 										>
