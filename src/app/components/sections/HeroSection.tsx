@@ -22,12 +22,22 @@ function scrollTo(id: string) {
 export default function HeroSection() {
 	const { resolvedTheme } = useTheme();
 	const [color, setColor] = useState('#ededed');
+	// Fewer animated particles on small screens to cut main-thread work on mobile.
+	const [quantity, setQuantity] = useState(70);
 	const sectionRef = useTrackSection({ sectionId: SectionId.HERO });
 
 	useEffect(() => {
 		// Monochrome particles: light on dark, dark on light.
 		setColor(resolvedTheme === 'dark' ? '#ededed' : '#171717');
 	}, [resolvedTheme]);
+
+	useEffect(() => {
+		const setForViewport = () =>
+			setQuantity(window.innerWidth < 768 ? 25 : 70);
+		setForViewport();
+		window.addEventListener('resize', setForViewport);
+		return () => window.removeEventListener('resize', setForViewport);
+	}, []);
 
 	return (
 		<section
@@ -37,7 +47,7 @@ export default function HeroSection() {
 		>
 			<Particles
 				className='absolute inset-0'
-				quantity={70}
+				quantity={quantity}
 				ease={80}
 				size={0.5}
 				color={color}
@@ -45,13 +55,9 @@ export default function HeroSection() {
 			/>
 
 			<div className='relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8'>
-				{/* Left — copy */}
-				<motion.div
-					initial={{ opacity: 0, y: 24 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-					className='space-y-8'
-				>
+				{/* Left — copy. Rendered without a JS entrance animation so the
+				    LCP text paints immediately in SSR HTML (critical on mobile). */}
+				<div className='space-y-8'>
 					<span className='inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-sm font-medium text-brand'>
 						<span className='relative flex h-2 w-2'>
 							<span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75' />
@@ -124,7 +130,7 @@ export default function HeroSection() {
 							</a>
 						</div>
 					</div>
-				</motion.div>
+				</div>
 
 				{/* Right — code window card */}
 				<motion.div

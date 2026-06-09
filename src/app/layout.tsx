@@ -10,7 +10,7 @@ import { ThemeProvider } from 'next-themes';
 import AnalyticsProvider from './components/AnalyticsProvider';
 
 const nunito = localFont({
-	src: './fonts/Nunito-Regular.ttf',
+	src: './fonts/Nunito-Regular.woff2',
 	weight: 'normal',
 	style: 'normal',
 	variable: '--font-nunito',
@@ -59,11 +59,6 @@ export default function RootLayout({
 	return (
 		<html lang='en' suppressHydrationWarning>
 			<head>
-				<script
-					defer
-					src='https://cloud.umami.is/script.js'
-					data-website-id='895fa928-e1bd-4626-9bad-2af0d108c567'
-				></script>
 				<script
 					type='application/ld+json'
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
