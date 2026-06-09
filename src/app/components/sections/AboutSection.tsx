@@ -1,5 +1,4 @@
 'use client';
-import Image from 'next/image';
 import { useState } from 'react';
 import { Briefcase, Calendar, MapPin, ArrowRight, Clock } from 'lucide-react';
 import { useTrackSection } from '@/app/hooks/useTrackSection';
@@ -93,19 +92,7 @@ export default function AboutSection() {
 						</h2>
 					</div>
 
-					<div className='grid items-start gap-10 md:grid-cols-[300px_1fr] md:gap-14'>
-						{/* Photo */}
-						<div className='group relative mx-auto w-full max-w-[300px] md:mx-0'>
-							<div className='absolute -inset-3 rounded-3xl bg-gradient-to-br from-brand/30 to-brand-secondary/10 opacity-60 blur-xl transition-opacity duration-500 group-hover:opacity-100' />
-							<Image
-								src='https://res.cloudinary.com/db9eklbab/image/upload/v1762706447/Mine-ghibili_agnsvw.png'
-								alt='Ayush Rajput'
-								className='relative h-auto w-full rounded-2xl border border-border object-cover shadow-xl grayscale transition-all duration-500 group-hover:grayscale-0'
-								width={450}
-								height={450}
-							/>
-						</div>
-
+					<div className='mx-auto max-w-3xl'>
 						{/* Content */}
 						<div className='space-y-6'>
 							<p className='text-base leading-relaxed text-muted-foreground sm:text-lg'>
