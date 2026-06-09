@@ -7,7 +7,8 @@ import type { Project } from '@/app/components/sections/ProjectSection';
 import ProjectList from './components/ProjectList';
 import ProjectForm from './components/ProjectForm';
 import { Button } from '@/app/components/ui/button';
-import { Plus } from 'lucide-react';
+import { Plus, BarChart3 } from 'lucide-react';
+import Link from 'next/link';
 
 export default function ProjectsManagementPage() {
 	const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
@@ -315,6 +316,15 @@ export default function ProjectsManagementPage() {
 						</p>
 					</div>
 					<div className='flex gap-4'>
+						<Link href='/admin/analytics'>
+							<Button
+								variant='outline'
+								className='border-gray-300 dark:border-gray-700'
+							>
+								<BarChart3 className='w-4 h-4 mr-2' />
+								Analytics
+							</Button>
+						</Link>
 						<Button
 							onClick={() => setShowForm(true)}
 							className='bg-gray-900 hover:bg-black text-white dark:bg-gray-100 dark:text-black dark:hover:bg-white'

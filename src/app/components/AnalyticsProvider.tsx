@@ -34,30 +34,31 @@ const AnalyticsProvider: React.FC<AnalyticsProviderProps> = ({ children }) => {
 
 		initializeSession();
 
-		// Handle page visibility changes
+		// Flush the latest session state when the tab is hidden. We do NOT end
+		// or clear the session here, so a quick tab switch continues the same
+		// session instead of spawning a brand-new one on return.
 		const handleVisibilityChange = () => {
 			if (document.visibilityState === 'hidden') {
-				// User is leaving the page, end the session
-				analyticsService.endSession();
+				analyticsService.flushSession({ keepalive: true });
+			} else if (document.visibilityState === 'visible') {
+				// Returning to the tab counts as activity; refresh the idle clock.
+				analyticsService.touchSession();
 			}
 		};
 
-		// Handle before unload (user closes tab/browser)
-		const handleBeforeUnload = () => {
-			analyticsService.endSession();
+		// Final flush when the page is actually being torn down. `pagehide`
+		// is more reliable than `beforeunload` (fires on mobile/bfcache too).
+		const handlePageHide = () => {
+			analyticsService.flushSession({ keepalive: true });
 		};
 
-		// Add event listeners
 		document.addEventListener('visibilitychange', handleVisibilityChange);
-		window.addEventListener('beforeunload', handleBeforeUnload);
+		window.addEventListener('pagehide', handlePageHide);
 
 		return () => {
-			// Clean up event listeners
 			document.removeEventListener('visibilitychange', handleVisibilityChange);
-			window.removeEventListener('beforeunload', handleBeforeUnload);
-
-			// End session on component unmount
-			analyticsService.endSession();
+			window.removeEventListener('pagehide', handlePageHide);
+			analyticsService.flushSession();
 		};
 	}, []);
 
