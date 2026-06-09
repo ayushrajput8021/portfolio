@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { account } from '@/app/services/appwrite';
 import { AppwriteException } from 'appwrite';
 import { Button } from '@/app/components/ui/button';
-import { BarChart3, FolderKanban } from 'lucide-react';
+import { BarChart3, FolderKanban, Briefcase } from 'lucide-react';
 import AnalyticsDashboard from './components/AnalyticsDashboard';
 
 export default function AnalyticsPage() {
@@ -153,6 +153,12 @@ export default function AnalyticsPage() {
 							<Button variant='outline' className='border-border'>
 								<FolderKanban className='mr-2 h-4 w-4' />
 								Projects
+							</Button>
+						</Link>
+						<Link href='/admin/experience'>
+							<Button variant='outline' className='border-border'>
+								<Briefcase className='mr-2 h-4 w-4' />
+								Experience
 							</Button>
 						</Link>
 						<Button

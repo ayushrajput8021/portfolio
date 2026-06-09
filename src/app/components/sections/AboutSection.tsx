@@ -1,73 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Briefcase, Calendar, MapPin, ArrowRight, Clock } from 'lucide-react';
 import { useTrackSection } from '@/app/hooks/useTrackSection';
 import { SectionId } from '@/app/services/appwrite';
+import { experienceName, type Experience } from '@/app/data/experiences';
 import ExperienceModal from '../ExperienceModal';
-
-const currentRole = {
-	title: 'Full Stack Developer',
-	company: 'IntelliSQR',
-	timeline: 'June 2024 - Present',
-	location: 'New Delhi, India',
-};
-
-const experiences = [
-	{
-		name: 'Full Stack Developer - IntelliSQR',
-		timeline: 'June 2025 - Ongoing',
-		type: 'On-site',
-		location: 'New Delhi, India',
-		description:
-			'Developed and deployed a peer-to-peer EV charging mobile app using React Native, successfully published on both the Google Play Store and Apple App Store, enabling users to share and access charging stations seamlessly',
-		subDescriptions: [
-			'Designed the database schema and developed the backend system using Node.js and PostgreSQL for an enterprise mobile app, enabling streamlined lead management, sales tracking, and secure access to training materials for ground workforce',
-			'Led cloud migration from Azure to AWS, setting up and optimizing services including EC2, Lambda, S3, and CloudFront (CDN) to enhance scalability, reliability, and cost efficiency',
-		],
-	},
-	{
-		name: 'Full Stack Developer - Freelance',
-		timeline: 'Jan 2025 - Aug 2025',
-		type: 'Freelance',
-		location: 'Remote',
-		description:
-			'Enhanced a full-stack application by optimizing database and code performance for scalability while initiating landing page development.',
-		subDescriptions: [
-			'Database Migration: Migrated PostgreSQL to use the Drizzle ORM, improving database efficiency and maintainability.',
-			'Front-End Optimization: Improved React code to efficiently handle large datasets, enhancing performance and user experience.',
-			'Back-End Refactoring: Refactored Node.js code to manage increased data volume, ensuring scalability and reliability.',
-			"Landing Page Development: Currently designing and building the product's landing page to support marketing and user engagement.",
-		],
-	},
-	{
-		name: 'Full Stack Developer - Upwork Freelance',
-		timeline: 'Oct 2024 - Jan 2025',
-		type: 'Freelance',
-		location: 'Remote',
-		description:
-			'Developed and deployed a full-stack financial dashboard and user management system with comprehensive documentation.',
-		subDescriptions: [
-			'Front-End Development: Converted Figma designs into functional React code, creating an interactive financial dashboard and user management interface.',
-			'Back-End Development: Built a Node.js backend integrated with PostgreSQL to support data management and application functionality.',
-			"Deployment: Successfully deployed the entire application on the client's virtual machine, ensuring operational readiness.",
-			'Documentation: Created detailed documentation, including configuration, manual, dependencies, and database guides, to support client use and maintenance.',
-		],
-	},
-	{
-		name: 'Associate Full Stack Developer - IntelliSQR',
-		timeline: 'June 2024 - June 2025',
-		type: 'On-site',
-		location: 'Delhi, India',
-		description:
-			'Developed and deployed a full-stack eCommerce platform with integrated payment processing, automated communication systems, and robust cloud infrastructure.',
-		subDescriptions: [
-			'Deployed applications on Azure VM using Docker, established CI/CD pipelines, and configured Nginx as a reverse proxy for different services, ensuring efficient and reliable deployment.',
-			'Integrated WhatsApp API into the application to facilitate automated user responses and enhance communication efficiency.',
-			'Implemented Razorpay for seamless monthly subscription management and payment processing, optimizing the user experience.',
-			'Developed a robust Node.js backend with PostgreSQL for an eCommerce platform, ensuring high performance and reliable data handling.',
-		],
-	},
-];
 
 const stats = [
 	{ icon: Clock, value: '1.5+ Years', label: 'Experience' },
@@ -77,6 +14,28 @@ const stats = [
 export default function AboutSection() {
 	const sectionRef = useTrackSection({ sectionId: SectionId.ABOUT });
 	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [experiences, setExperiences] = useState<Experience[]>([]);
+
+	useEffect(() => {
+		fetch('/api/experiences')
+			.then((res) => res.json())
+			.then((data) => setExperiences(data.experiences || []))
+			.catch((error) => console.error('Error fetching experiences:', error));
+	}, []);
+
+	// Current role drives the highlighted card; fall back to the most recent.
+	const currentRole =
+		experiences.find((e) => e.current) ?? experiences[0] ?? null;
+
+	// Shape expected by the modal.
+	const modalExperiences = experiences.map((e) => ({
+		name: experienceName(e),
+		timeline: e.timeline,
+		type: e.type,
+		location: e.location,
+		description: e.description,
+		subDescriptions: e.subDescriptions,
+	}));
 
 	return (
 		<>
@@ -97,10 +56,10 @@ export default function AboutSection() {
 						<div className='space-y-6'>
 							<p className='text-base leading-relaxed text-muted-foreground sm:text-lg'>
 								I&apos;m a Full Stack Developer based in India who turns ideas
-								into production-ready products. I care about clean
-								architecture, fast load times, and interfaces that feel
-								effortless — and I&apos;ve shipped everything from EV-charging
-								mobile apps to enterprise dashboards and eCommerce platforms.
+								into production-ready products. I care about clean architecture,
+								fast load times, and interfaces that feel effortless — and
+								I&apos;ve shipped everything from EV-charging mobile apps to
+								enterprise dashboards and eCommerce platforms.
 							</p>
 
 							{/* Stats */}
@@ -122,32 +81,34 @@ export default function AboutSection() {
 							</div>
 
 							{/* Current role */}
-							<div className='rounded-2xl border border-brand/20 bg-gradient-to-br from-brand/5 to-transparent p-5'>
-								<div className='mb-3 flex items-start gap-3'>
-									<div className='grid h-10 w-10 place-items-center rounded-lg bg-gradient-to-br from-brand to-brand-secondary text-brand-foreground'>
-										<Briefcase className='h-5 w-5' />
+							{currentRole && (
+								<div className='rounded-2xl border border-brand/20 bg-gradient-to-br from-brand/5 to-transparent p-5'>
+									<div className='mb-3 flex items-start gap-3'>
+										<div className='grid h-10 w-10 place-items-center rounded-lg bg-gradient-to-br from-brand to-brand-secondary text-brand-foreground'>
+											<Briefcase className='h-5 w-5' />
+										</div>
+										<div className='flex-1'>
+											<h3 className='font-display text-lg font-bold'>
+												{currentRole.role}
+											</h3>
+											<p className='font-medium text-brand'>
+												{currentRole.company}
+											</p>
+										</div>
+										<span className='rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand'>
+											Current
+										</span>
 									</div>
-									<div className='flex-1'>
-										<h3 className='font-display text-lg font-bold'>
-											{currentRole.title}
-										</h3>
-										<p className='font-medium text-brand'>
-											{currentRole.company}
-										</p>
+									<div className='flex flex-wrap gap-4 text-sm text-muted-foreground'>
+										<span className='flex items-center gap-1.5'>
+											<Calendar className='h-4 w-4' /> {currentRole.timeline}
+										</span>
+										<span className='flex items-center gap-1.5'>
+											<MapPin className='h-4 w-4' /> {currentRole.location}
+										</span>
 									</div>
-									<span className='rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand'>
-										Current
-									</span>
 								</div>
-								<div className='flex flex-wrap gap-4 text-sm text-muted-foreground'>
-									<span className='flex items-center gap-1.5'>
-										<Calendar className='h-4 w-4' /> {currentRole.timeline}
-									</span>
-									<span className='flex items-center gap-1.5'>
-										<MapPin className='h-4 w-4' /> {currentRole.location}
-									</span>
-								</div>
-							</div>
+							)}
 
 							<button
 								onClick={() => setIsModalOpen(true)}
@@ -164,7 +125,7 @@ export default function AboutSection() {
 			<ExperienceModal
 				isOpen={isModalOpen}
 				onClose={() => setIsModalOpen(false)}
-				experiences={experiences}
+				experiences={modalExperiences}
 			/>
 		</>
 	);

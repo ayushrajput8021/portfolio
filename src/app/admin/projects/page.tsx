@@ -7,7 +7,7 @@ import type { Project } from '@/app/components/sections/ProjectSection';
 import ProjectList from './components/ProjectList';
 import ProjectForm from './components/ProjectForm';
 import { Button } from '@/app/components/ui/button';
-import { Plus, BarChart3 } from 'lucide-react';
+import { Plus, BarChart3, Briefcase } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ProjectsManagementPage() {
@@ -316,6 +316,15 @@ export default function ProjectsManagementPage() {
 						</p>
 					</div>
 					<div className='flex gap-4'>
+						<Link href='/admin/experience'>
+							<Button
+								variant='outline'
+								className='border-gray-300 dark:border-gray-700'
+							>
+								<Briefcase className='w-4 h-4 mr-2' />
+								Experience
+							</Button>
+						</Link>
 						<Link href='/admin/analytics'>
 							<Button
 								variant='outline'
