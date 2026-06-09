@@ -1,257 +1,195 @@
 'use client';
-import { Button } from '@nextui-org/button';
 import { Particles } from '@/app/components/ui/particles';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import { GithubIcon } from '@/app/components/Icons/GithubIcon';
-import { GITHUB_URL } from '@/app/utils/constants';
+import { GITHUB_URL, RESUME_URL } from '@/app/utils/constants';
 import { useTrackSection } from '@/app/hooks/useTrackSection';
 import { SectionId } from '@/app/services/appwrite';
 import { motion } from 'framer-motion';
-import { ArrowRight, Code2, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowDown, FileText } from 'lucide-react';
+
+const STATS = [
+	{ value: '1.5+', label: 'Years experience' },
+	{ value: '8+', label: 'Projects shipped' },
+	{ value: '∞', label: 'Lines of code' },
+];
+
+function scrollTo(id: string) {
+	document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+}
 
 export default function HeroSection() {
-	const { theme } = useTheme();
-	const [color, setColor] = useState('#ffffff');
+	const { resolvedTheme } = useTheme();
+	const [color, setColor] = useState('#22d3ee');
 	const sectionRef = useTrackSection({ sectionId: SectionId.HERO });
 
 	useEffect(() => {
-		setColor(theme === 'dark' ? '#ffffff' : '#0a0a0a');
-	}, [theme]);
+		// Accent particles in dark, dimmed cyan in light for contrast.
+		setColor(resolvedTheme === 'dark' ? '#22d3ee' : '#0e7490');
+	}, [resolvedTheme]);
 
 	return (
 		<section
+			id='hero'
 			ref={sectionRef}
-			className='relative min-h-screen flex items-center justify-center'
+			className='relative flex min-h-screen items-center justify-center overflow-hidden'
 		>
-			<div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20'>
-				<div className='grid lg:grid-cols-2 gap-12 items-center'>
-					{/* Left Column - Text Content */}
-					<motion.div
-						initial={{ opacity: 0, x: -50 }}
-						animate={{ opacity: 1, x: 0 }}
-						transition={{ duration: 0.8 }}
-						className='space-y-8'
-					>
-						{/* Badge */}
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ delay: 0.2 }}
-							className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700'
-						>
-							<Sparkles className='w-4 h-4 text-gray-700 dark:text-gray-300' />
-							<span className='text-sm font-medium text-gray-800 dark:text-gray-200'>
-								Available for opportunities
-							</span>
-						</motion.div>
-
-						{/* Main Heading */}
-						<div className='space-y-4'>
-							<motion.h1
-								initial={{ opacity: 0, y: 20 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{ delay: 0.3 }}
-								className='text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight'
-							>
-								<span className='bg-gradient-to-r from-black via-gray-800 to-black dark:from-white dark:via-gray-200 dark:to-white bg-clip-text text-transparent'>
-									Hi, I&apos;m Ayush
-								</span>
-							</motion.h1>
-
-							<motion.div
-								initial={{ opacity: 0, y: 20 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{ delay: 0.4 }}
-								className='flex items-center gap-3 text-2xl sm:text-3xl lg:text-4xl font-semibold'
-							>
-								<Code2 className='w-8 h-8 text-gray-700 dark:text-gray-300' />
-								<span className='text-gray-700 dark:text-gray-300'>
-									Full Stack
-								</span>
-								<span className='bg-gradient-to-r from-gray-900 via-gray-700 to-gray-900 dark:from-gray-100 dark:via-gray-300 dark:to-gray-100 bg-clip-text text-transparent'>
-									Developer
-								</span>
-							</motion.div>
-						</div>
-
-						{/* Description */}
-						<motion.p
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ delay: 0.5 }}
-							className='text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-xl'
-						>
-							Crafting exceptional digital experiences with modern web
-							technologies. Specialized in building scalable applications that
-							combine technical excellence with user-centered design.
-						</motion.p>
-
-						{/* Stats */}
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ delay: 0.6 }}
-							className='flex flex-wrap gap-8'
-						>
-							<div className='space-y-1'>
-								<div className='text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 dark:from-gray-100 dark:to-gray-300 bg-clip-text text-transparent'>
-									1.5+
-								</div>
-								<div className='text-sm text-gray-600 dark:text-gray-400'>
-									Years Experience
-								</div>
-							</div>
-							<div className='space-y-1'>
-								<div className='text-3xl font-bold bg-gradient-to-r from-gray-800 to-gray-900 dark:from-gray-200 dark:to-gray-100 bg-clip-text text-transparent'>
-									8+
-								</div>
-								<div className='text-sm text-gray-600 dark:text-gray-400'>
-									Projects Completed
-								</div>
-							</div>
-							<div className='space-y-1'>
-								<div className='text-3xl font-bold bg-gradient-to-r from-gray-700 to-gray-900 dark:from-gray-300 dark:to-gray-100 bg-clip-text text-transparent'>
-									∞
-								</div>
-								<div className='text-sm text-gray-600 dark:text-gray-400'>
-									Lines of Code
-								</div>
-							</div>
-						</motion.div>
-
-						{/* CTA Buttons */}
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ delay: 0.7 }}
-							className='flex flex-wrap gap-4'
-						>
-							<Button
-								className='group relative overflow-hidden bg-gradient-to-r from-gray-900 to-black dark:from-gray-100 dark:to-white text-white dark:text-black font-semibold px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105'
-								endContent={
-									<ArrowRight className='w-5 h-5 group-hover:translate-x-1 transition-transform' />
-								}
-								onClick={() => {
-									const contactSection = document.getElementById('contact');
-									contactSection?.scrollIntoView({ behavior: 'smooth' });
-								}}
-							>
-								Get in Touch
-							</Button>
-
-							<Button
-								className='group bg-white dark:bg-gray-900 border-2 border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100 font-semibold px-8 py-6 rounded-full hover:border-gray-900 dark:hover:border-gray-300 transition-all duration-300 hover:scale-105'
-								variant='ghost'
-								endContent={<GithubIcon />}
-								onClick={() => {
-									window.open(GITHUB_URL);
-								}}
-							>
-								View GitHub
-							</Button>
-						</motion.div>
-					</motion.div>
-
-					{/* Right Column - Quote & Tech Stack */}
-					<motion.div
-						initial={{ opacity: 0, x: 50 }}
-						animate={{ opacity: 1, x: 0 }}
-						transition={{ duration: 0.8, delay: 0.2 }}
-						className='relative flex items-center justify-center'
-					>
-						{/* Decorative Elements - Monochrome */}
-						<div className='absolute inset-0 flex items-center justify-center'>
-							<div className='w-80 h-80 bg-gradient-to-br from-gray-300 to-gray-400 dark:from-gray-700 dark:to-gray-600 rounded-full blur-3xl opacity-20 animate-pulse' />
-						</div>
-
-						<div className='relative z-10 space-y-6 w-full max-w-md'>
-							{/* Inspirational Quote Card */}
-							<motion.div
-								animate={{
-									y: [0, -10, 0],
-								}}
-								transition={{
-									duration: 4,
-									repeat: Infinity,
-									ease: 'easeInOut',
-								}}
-								className='relative p-8 rounded-3xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border border-gray-300 dark:border-gray-700 shadow-2xl'
-							>
-								{/* Quote Icon */}
-								<div className='absolute -top-4 -left-4 w-12 h-12 bg-gradient-to-br from-gray-900 to-gray-700 dark:from-gray-100 dark:to-gray-300 rounded-2xl flex items-center justify-center shadow-lg'>
-									<svg
-										className='w-6 h-6 text-white dark:text-black'
-										fill='currentColor'
-										viewBox='0 0 24 24'
-									>
-										<path d='M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z' />
-									</svg>
-								</div>
-
-								{/* Quote Text */}
-								<blockquote className='space-y-4'>
-									<p className='text-xl font-semibold text-gray-900 dark:text-gray-100 leading-relaxed'>
-										Code is like humor. When you have to explain it, it&apos;s
-										bad.
-									</p>
-									<footer className='text-sm text-gray-600 dark:text-gray-400 font-medium'>
-										— Cory House
-									</footer>
-								</blockquote>
-
-								{/* Decorative gradient line - Monochrome */}
-								<div className='mt-6 h-1 w-20 bg-gradient-to-r from-gray-900 to-gray-600 dark:from-gray-100 dark:to-gray-400 rounded-full' />
-							</motion.div>
-						</div>
-					</motion.div>
-				</div>
-			</div>
-
-			{/* Scroll Indicator */}
-			<motion.div
-				initial={{ opacity: 0 }}
-				animate={{ opacity: 1 }}
-				transition={{ delay: 1 }}
-				className='absolute bottom-8 left-1/2 -translate-x-1/2'
-			>
-				<motion.div
-					animate={{
-						y: [0, 10, 0],
-					}}
-					transition={{
-						duration: 1.5,
-						repeat: Infinity,
-						ease: 'easeInOut',
-					}}
-					className='flex flex-col items-center gap-2'
-				>
-					<span className='text-sm text-gray-500 dark:text-gray-400'>
-						Scroll to explore
-					</span>
-					<div className='w-6 h-10 border-2 border-gray-300 dark:border-gray-600 rounded-full flex items-start justify-center p-2'>
-						<motion.div
-							animate={{
-								y: [0, 12, 0],
-							}}
-							transition={{
-								duration: 1.5,
-								repeat: Infinity,
-								ease: 'easeInOut',
-							}}
-							className='w-1.5 h-1.5 bg-gray-400 dark:bg-gray-500 rounded-full'
-						/>
-					</div>
-				</motion.div>
-			</motion.div>
-
 			<Particles
 				className='absolute inset-0'
-				quantity={100}
+				quantity={70}
 				ease={80}
+				size={0.5}
 				color={color}
 				refresh
 			/>
+
+			<div className='relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8'>
+				{/* Left — copy */}
+				<motion.div
+					initial={{ opacity: 0, y: 24 }}
+					animate={{ opacity: 1, y: 0 }}
+					transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+					className='space-y-8'
+				>
+					<span className='inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-sm font-medium text-brand'>
+						<span className='relative flex h-2 w-2'>
+							<span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75' />
+							<span className='relative inline-flex h-2 w-2 rounded-full bg-brand' />
+						</span>
+						Available for opportunities
+					</span>
+
+					<div className='space-y-3'>
+						<h1 className='font-display text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl'>
+							Hi, I&apos;m{' '}
+							<span className='text-gradient-accent'>Ayush</span>
+						</h1>
+						<p className='font-display text-2xl font-semibold text-muted-foreground sm:text-3xl lg:text-4xl'>
+							Full&nbsp;Stack Developer
+						</p>
+					</div>
+
+					<p className='max-w-xl text-lg leading-relaxed text-muted-foreground'>
+						I build fast, scalable web applications end-to-end — from
+						pixel-perfect React frontends to resilient Node.js backends and
+						cloud infrastructure on AWS.
+					</p>
+
+					{/* Stats */}
+					<div className='flex flex-wrap gap-8'>
+						{STATS.map((s) => (
+							<div key={s.label}>
+								<div className='font-display text-3xl font-bold text-foreground'>
+									{s.value}
+								</div>
+								<div className='text-sm text-muted-foreground'>{s.label}</div>
+							</div>
+						))}
+					</div>
+
+					{/* CTAs */}
+					<div className='flex flex-wrap items-center gap-4'>
+						<button
+							onClick={() => scrollTo('projects')}
+							className='group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-brand-secondary px-7 py-3 font-semibold text-brand-foreground shadow-lg shadow-brand/25 transition-all duration-300 hover:shadow-xl hover:shadow-brand/40 hover:brightness-110'
+						>
+							View my work
+							<ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-1' />
+						</button>
+						<button
+							onClick={() => scrollTo('contact')}
+							className='inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-7 py-3 font-semibold text-foreground backdrop-blur transition-all duration-300 hover:border-brand/60 hover:text-brand'
+						>
+							Get in touch
+						</button>
+						<div className='flex items-center gap-1'>
+							<a
+								href={RESUME_URL}
+								target='_blank'
+								rel='noopener noreferrer'
+								aria-label='View résumé'
+								className='grid h-11 w-11 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-brand/60 hover:text-brand'
+							>
+								<FileText className='h-5 w-5' />
+							</a>
+							<a
+								href={GITHUB_URL}
+								target='_blank'
+								rel='noopener noreferrer'
+								aria-label='GitHub profile'
+								className='grid h-11 w-11 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-brand/60 hover:text-brand'
+							>
+								<GithubIcon />
+							</a>
+						</div>
+					</div>
+				</motion.div>
+
+				{/* Right — code window card */}
+				<motion.div
+					initial={{ opacity: 0, y: 24, scale: 0.97 }}
+					animate={{ opacity: 1, y: 0, scale: 1 }}
+					transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+					className='relative hidden lg:block'
+				>
+					<div className='absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-brand/20 to-brand-secondary/10 blur-2xl' />
+					<motion.div
+						animate={{ y: [0, -10, 0] }}
+						transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+						className='glow-accent relative overflow-hidden rounded-2xl border border-border bg-card/80 backdrop-blur-xl'
+					>
+						{/* Title bar */}
+						<div className='flex items-center gap-2 border-b border-border px-4 py-3'>
+							<span className='h-3 w-3 rounded-full bg-red-400/80' />
+							<span className='h-3 w-3 rounded-full bg-yellow-400/80' />
+							<span className='h-3 w-3 rounded-full bg-green-400/80' />
+							<span className='ml-2 text-xs text-muted-foreground'>
+								ayush.ts
+							</span>
+						</div>
+						{/* Code body */}
+						<pre className='overflow-x-auto p-6 text-sm leading-relaxed'>
+							<code className='font-mono'>
+								<span className='text-brand-secondary'>const</span>{' '}
+								<span className='text-foreground'>developer</span> = {'{'}
+								{'\n'}
+								{'  '}name:{' '}
+								<span className='text-brand'>&apos;Ayush Rajput&apos;</span>,
+								{'\n'}
+								{'  '}role:{' '}
+								<span className='text-brand'>
+									&apos;Full Stack Developer&apos;
+								</span>
+								,{'\n'}
+								{'  '}stack: [
+								<span className='text-brand'>&apos;TypeScript&apos;</span>,{' '}
+								<span className='text-brand'>&apos;React&apos;</span>,{' '}
+								<span className='text-brand'>&apos;Node&apos;</span>],{'\n'}
+								{'  '}cloud: [
+								<span className='text-brand'>&apos;AWS&apos;</span>,{' '}
+								<span className='text-brand'>&apos;Docker&apos;</span>],{'\n'}
+								{'  '}openToWork:{' '}
+								<span className='text-brand-secondary'>true</span>,{'\n'}
+								{'}'};
+							</code>
+						</pre>
+					</motion.div>
+				</motion.div>
+			</div>
+
+			{/* Scroll cue */}
+			<motion.button
+				onClick={() => scrollTo('about')}
+				initial={{ opacity: 0 }}
+				animate={{ opacity: 1 }}
+				transition={{ delay: 1 }}
+				aria-label='Scroll to about'
+				className='absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-muted-foreground transition-colors hover:text-brand sm:flex'
+			>
+				<span className='text-xs'>Scroll</span>
+				<ArrowDown className='h-4 w-4 animate-bounce' />
+			</motion.button>
 		</section>
 	);
 }

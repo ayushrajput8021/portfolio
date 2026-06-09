@@ -15,6 +15,11 @@ const config: Config = {
     		colors: {
     			background: 'hsl(var(--background))',
     			foreground: 'hsl(var(--foreground))',
+    			brand: {
+    				DEFAULT: 'hsl(var(--brand))',
+    				secondary: 'hsl(var(--brand-2))',
+    				foreground: 'hsl(var(--brand-foreground))'
+    			},
     			card: {
     				DEFAULT: 'hsl(var(--card))',
     				foreground: 'hsl(var(--card-foreground))'
@@ -54,13 +59,18 @@ const config: Config = {
     				'5': 'hsl(var(--chart-5))'
     			}
     		},
+    		fontFamily: {
+    			sans: ['var(--font-nunito)', 'system-ui', 'sans-serif'],
+    			display: ['var(--font-display)', 'var(--font-nunito)', 'system-ui', 'sans-serif']
+    		},
     		borderRadius: {
     			lg: 'var(--radius)',
     			md: 'calc(var(--radius) - 2px)',
     			sm: 'calc(var(--radius) - 4px)'
     		},
     		animation: {
-    			orbit: 'orbit calc(var(--duration)*1s) linear infinite'
+    			orbit: 'orbit calc(var(--duration)*1s) linear infinite',
+    			marquee: 'marquee var(--marquee-duration, 40s) linear infinite'
     		},
     		keyframes: {
     			orbit: {
@@ -70,6 +80,10 @@ const config: Config = {
     				'100%': {
     					transform: 'rotate(360deg) translateY(calc(var(--radius) * 1px)) rotate(-360deg)'
     				}
+    			},
+    			marquee: {
+    				'0%': { transform: 'translateX(0)' },
+    				'100%': { transform: 'translateX(-50%)' }
     			}
     		}
     	}

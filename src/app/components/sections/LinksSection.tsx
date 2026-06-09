@@ -108,38 +108,33 @@ export default function ContactSection() {
 		}
 	};
 
+	const inputStyles =
+		'w-full rounded-lg border border-border bg-background/60 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 transition-all duration-300 focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/30';
+
 	return (
-		<section
-			id='contact'
-			ref={sectionRef}
-			className='py-12'
-		>
-			<div className='container mx-auto px-4 md:px-8 max-w-2xl'>
-				<div className='text-center mb-8'>
-					<h2
-						className='text-2xl md:text-3xl font-bold mb-2
-                     text-gray-900 dark:text-gray-100 hover:text-gray-800 dark:hover:text-gray-50
-                     transition-colors duration-300'
-					>
-						Get In Touch
+		<section id='contact' ref={sectionRef} className='py-20 sm:py-28'>
+			<div className='mx-auto max-w-2xl px-4 sm:px-6 lg:px-8'>
+				<div className='mb-10 text-center'>
+					<p className='mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-brand'>
+						Contact
+					</p>
+					<h2 className='font-display text-3xl font-bold sm:text-4xl'>
+						Let&apos;s build something{' '}
+						<span className='text-gradient-accent'>great</span>
 					</h2>
-					<p className='text-sm text-gray-600 dark:text-gray-400 max-w-xl mx-auto'>
+					<p className='mx-auto mt-3 max-w-xl text-muted-foreground'>
 						Have a project in mind or want to collaborate? Drop me a message and
-						I&apos;ll get back to you soon!
+						I&apos;ll get back to you soon.
 					</p>
 				</div>
 
-				<div className='max-w-xl mx-auto'>
-					{/* Centered Contact Form */}
-					<div className='bg-white dark:bg-[#101010] rounded-xl border border-gray-200/50 dark:border-gray-800/50 shadow-md hover:shadow-lg transition-all duration-300 p-6'>
-						<h3 className='text-lg font-bold text-gray-900 dark:text-gray-100 mb-4'>
-							Send me a message
-						</h3>
-						<form onSubmit={handleSubmit} className='space-y-4'>
+				<div className='glow-accent rounded-2xl border border-border bg-card/70 p-6 backdrop-blur-sm sm:p-8'>
+					<form onSubmit={handleSubmit} className='space-y-4'>
+						<div className='grid gap-4 sm:grid-cols-2'>
 							<div>
 								<label
 									htmlFor='name'
-									className='block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5'
+									className='mb-1.5 block text-xs font-medium text-muted-foreground'
 								>
 									Name
 								</label>
@@ -150,18 +145,14 @@ export default function ContactSection() {
 									value={formData.name}
 									onChange={handleInputChange}
 									required
-									className='w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-700 rounded-lg
-									         bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100
-									         focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-600 focus:border-transparent
-									         transition-all duration-300 hover:border-gray-400 dark:hover:border-gray-600'
-									placeholder='Your Name'
+									className={inputStyles}
+									placeholder='Your name'
 								/>
 							</div>
-
 							<div>
 								<label
 									htmlFor='email'
-									className='block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5'
+									className='mb-1.5 block text-xs font-medium text-muted-foreground'
 								>
 									Email
 								</label>
@@ -172,67 +163,55 @@ export default function ContactSection() {
 									value={formData.email}
 									onChange={handleInputChange}
 									required
-									className='w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-700 rounded-lg
-									         bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100
-									         focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-600 focus:border-transparent
-									         transition-all duration-300 hover:border-gray-400 dark:hover:border-gray-600'
-									placeholder='your.email@example.com'
+									className={inputStyles}
+									placeholder='you@example.com'
 								/>
 							</div>
+						</div>
 
-							<div>
-								<label
-									htmlFor='message'
-									className='block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5'
-								>
-									Message
-								</label>
-								<textarea
-									id='message'
-									name='message'
-									value={formData.message}
-									onChange={handleInputChange}
-									required
-									rows={4}
-									className='w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-700 rounded-lg
-									         bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100
-									         focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-600 focus:border-transparent
-									         transition-all duration-300 hover:border-gray-400 dark:hover:border-gray-600
-									         resize-vertical'
-									placeholder='Your message...'
-								/>
-							</div>
-
-							{submitStatus.type && (
-								<div
-									className={`p-3 rounded-lg text-xs font-medium ${
-										submitStatus.type === 'success'
-											? 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-300 dark:border-gray-700'
-											: 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-300 dark:border-gray-700'
-									}`}
-								>
-									{submitStatus.message}
-								</div>
-							)}
-
-							<button
-								type='submit'
-								disabled={isSubmitting}
-								className='w-full bg-gray-900 hover:bg-black dark:bg-gray-100 dark:hover:bg-white
-								         text-white dark:text-black font-semibold py-2.5 px-6 rounded-lg text-sm
-								         transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg
-								         disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none'
+						<div>
+							<label
+								htmlFor='message'
+								className='mb-1.5 block text-xs font-medium text-muted-foreground'
 							>
-								{isSubmitting ? 'Sending...' : 'Send Message'}
-							</button>
-						</form>
+								Message
+							</label>
+							<textarea
+								id='message'
+								name='message'
+								value={formData.message}
+								onChange={handleInputChange}
+								required
+								rows={4}
+								className={`${inputStyles} resize-y`}
+								placeholder='Tell me about your project...'
+							/>
+						</div>
 
-						{/* Social Links Note */}
-						<p className='text-center mt-4 text-xs text-gray-500 dark:text-gray-400'>
-							Or connect with me on social media{' '}
-							<span className='font-medium'>(links in footer below)</span>
-						</p>
-					</div>
+						{submitStatus.type && (
+							<div
+								className={`rounded-lg border p-3 text-xs font-medium ${
+									submitStatus.type === 'success'
+										? 'border-brand/30 bg-brand/10 text-brand'
+										: 'border-destructive/40 bg-destructive/10 text-destructive'
+								}`}
+							>
+								{submitStatus.message}
+							</div>
+						)}
+
+						<button
+							type='submit'
+							disabled={isSubmitting}
+							className='w-full rounded-lg bg-gradient-to-r from-brand to-brand-secondary py-2.5 px-6 text-sm font-semibold text-brand-foreground shadow-lg shadow-brand/20 transition-all duration-300 hover:shadow-brand/40 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50'
+						>
+							{isSubmitting ? 'Sending...' : 'Send message'}
+						</button>
+					</form>
+
+					<p className='mt-4 text-center text-xs text-muted-foreground'>
+						Or find me on social — links in the footer below.
+					</p>
 				</div>
 			</div>
 		</section>

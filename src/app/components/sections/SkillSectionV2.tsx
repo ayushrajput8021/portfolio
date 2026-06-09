@@ -1,366 +1,153 @@
 'use client';
 import Image from 'next/image';
-import { useState } from 'react';
 import { useTheme } from 'next-themes';
 import { useTrackSection } from '@/app/hooks/useTrackSection';
 import { SectionId } from '@/app/services/appwrite';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Layout, Server, Database, Cloud } from 'lucide-react';
 
-// Importing devops images
+// Devops
 import AwsIcon from '@/app/images/Devops/AWS.svg';
 import NginxIcon from '@/app/images/Devops/NGINX.svg';
 import VercelIcon from '@/app/images/Devops/Vercel.svg';
 import DockerIcon from '@/app/images/Devops/Docker.svg';
 import AzureIcon from '@/app/images/Devops/azure.svg';
-
-// Importing frontend images
+// Frontend
 import ReactIcon from '@/app/images/Frontend/React.svg';
 import NextIcon from '@/app/images/Frontend/nextjs.svg';
 import TailwindIcon from '@/app/images/Frontend/TailwindCSS.svg';
 import ReduxIcon from '@/app/images/Frontend/Redux.svg';
 import TypescriptIcon from '@/app/images/Frontend/TypeScript.svg';
 import JavascriptIcon from '@/app/images/Frontend/JavaScript.svg';
-
-// Importing backend images
+// Backend
 import NodeIcon from '@/app/images/Backend/Node.js.svg';
 import ExpressIcon from '@/app/images/Backend/express-js.svg';
 import FlaskIcon from '@/app/images/Backend/Flask.svg';
 import PythonIcon from '@/app/images/Backend/python.svg';
 import FastApiIcon from '@/app/images/Backend/FastAPI.svg';
-
-// Importing database images
+// Database
 import MongodbIcon from '@/app/images/Database/MongoDB.svg';
 import PostgresqlIcon from '@/app/images/Database/PostgresSQL.svg';
 import MysqlIcon from '@/app/images/Database/MySQL.svg';
 import RedisIcon from '@/app/images/Database/Redis.svg';
 
-// Icons that need dark mode treatment (have dark colors)
+// Icons with dark fills that need inverting in dark mode.
 const darkModeIcons = new Set([NextIcon, ExpressIcon, VercelIcon, FlaskIcon]);
+const isDarkIcon = (iconSrc: string): boolean => darkModeIcons.has(iconSrc);
 
-// Helper function to check if icon needs dark mode treatment
-const isDarkIcon = (iconSrc: string | null): boolean => {
-	if (!iconSrc) return false;
-	return darkModeIcons.has(iconSrc);
+type SkillItem = { icon: string; name: string };
+type SkillCategory = {
+	title: string;
+	icon: React.ComponentType<{ className?: string }>;
+	items: SkillItem[];
 };
 
-const skillsConfig: Array<{
-	title: string;
-	items: Array<{
-		icon: string | null;
-		name: string;
-		color: string;
-		isText?: boolean;
-	}>;
-	accentColor: string;
-	hoverColor: string;
-}> = [
+const skillsConfig: SkillCategory[] = [
 	{
 		title: 'Frontend',
+		icon: Layout,
 		items: [
-			{ icon: ReactIcon, name: 'React', color: 'bg-blue-500' },
-			{ icon: NextIcon, name: 'Next.js', color: 'bg-gray-800' },
-			{ icon: TailwindIcon, name: 'Tailwind CSS', color: 'bg-cyan-500' },
-			{ icon: ReduxIcon, name: 'Redux', color: 'bg-purple-600' },
-			{ icon: TypescriptIcon, name: 'TypeScript', color: 'bg-blue-600' },
-			{ icon: JavascriptIcon, name: 'JavaScript', color: 'bg-yellow-500' },
+			{ icon: ReactIcon, name: 'React' },
+			{ icon: NextIcon, name: 'Next.js' },
+			{ icon: TailwindIcon, name: 'Tailwind CSS' },
+			{ icon: ReduxIcon, name: 'Redux' },
+			{ icon: TypescriptIcon, name: 'TypeScript' },
+			{ icon: JavascriptIcon, name: 'JavaScript' },
 		],
-		accentColor: 'border-gray-300 dark:border-gray-700',
-		hoverColor: 'hover:border-gray-400 dark:hover:border-gray-600',
 	},
 	{
 		title: 'Backend',
+		icon: Server,
 		items: [
-			{ icon: NodeIcon, name: 'Node.js', color: 'bg-green-600' },
-			{ icon: ExpressIcon, name: 'Express', color: 'bg-gray-700' },
-			{ icon: FlaskIcon, name: 'Flask', color: 'bg-gray-600' },
-			{ icon: PythonIcon, name: 'Python', color: 'bg-blue-500' },
-			{ icon: FastApiIcon, name: 'FastAPI', color: 'bg-teal-500' },
+			{ icon: NodeIcon, name: 'Node.js' },
+			{ icon: ExpressIcon, name: 'Express' },
+			{ icon: FlaskIcon, name: 'Flask' },
+			{ icon: PythonIcon, name: 'Python' },
+			{ icon: FastApiIcon, name: 'FastAPI' },
 		],
-		accentColor: 'border-gray-300 dark:border-gray-700',
-		hoverColor: 'hover:border-gray-400 dark:hover:border-gray-600',
 	},
 	{
 		title: 'Database',
+		icon: Database,
 		items: [
-			{ icon: MongodbIcon, name: 'MongoDB', color: 'bg-green-500' },
-			{ icon: PostgresqlIcon, name: 'PostgreSQL', color: 'bg-blue-700' },
-			{ icon: MysqlIcon, name: 'MySQL', color: 'bg-orange-600' },
-			{ icon: RedisIcon, name: 'Redis', color: 'bg-red-600' },
+			{ icon: MongodbIcon, name: 'MongoDB' },
+			{ icon: PostgresqlIcon, name: 'PostgreSQL' },
+			{ icon: MysqlIcon, name: 'MySQL' },
+			{ icon: RedisIcon, name: 'Redis' },
 		],
-		accentColor: 'border-gray-300 dark:border-gray-700',
-		hoverColor: 'hover:border-gray-400 dark:hover:border-gray-600',
 	},
 	{
 		title: 'Cloud & DevOps',
+		icon: Cloud,
 		items: [
-			{ icon: AwsIcon, name: 'AWS', color: 'bg-orange-500' },
-			{ icon: AzureIcon, name: 'Azure', color: 'bg-blue-600' },
-			{ icon: DockerIcon, name: 'Docker', color: 'bg-blue-500' },
-			{ icon: NginxIcon, name: 'NGINX', color: 'bg-green-600' },
-			{ icon: VercelIcon, name: 'Vercel', color: 'bg-black' },
+			{ icon: AwsIcon, name: 'AWS' },
+			{ icon: AzureIcon, name: 'Azure' },
+			{ icon: DockerIcon, name: 'Docker' },
+			{ icon: NginxIcon, name: 'NGINX' },
+			{ icon: VercelIcon, name: 'Vercel' },
 		],
-		accentColor: 'border-gray-300 dark:border-gray-700',
-		hoverColor: 'hover:border-gray-400 dark:hover:border-gray-600',
 	},
 ];
 
+const allSkills = skillsConfig.flatMap((c) => c.items);
+
 export default function SkillsSection() {
 	const sectionRef = useTrackSection({ sectionId: SectionId.SKILLS });
-	const { theme } = useTheme();
-	const [currentSlide, setCurrentSlide] = useState(0);
+	const { resolvedTheme } = useTheme();
+	const isDark = resolvedTheme === 'dark';
 
-	const nextSlide = () => {
-		setCurrentSlide((prev) => (prev + 1) % skillsConfig.length);
-	};
-
-	const prevSlide = () => {
-		setCurrentSlide(
-			(prev) => (prev - 1 + skillsConfig.length) % skillsConfig.length
-		);
-	};
-
-	const handleDragEnd = (
-		event: MouseEvent | TouchEvent | PointerEvent,
-		info: { offset: { x: number } }
-	) => {
-		const swipeThreshold = 50;
-		if (info.offset.x > swipeThreshold) {
-			prevSlide();
-		} else if (info.offset.x < -swipeThreshold) {
-			nextSlide();
-		}
-	};
+	const iconClass = (src: string) =>
+		`h-7 w-7 object-contain ${
+			isDark && isDarkIcon(src) ? 'brightness-0 invert' : ''
+		}`;
 
 	return (
-		<section id='skills' ref={sectionRef} className='py-16'>
-			<div className='container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl'>
-				<div className='text-center mb-10'>
-					<h2
-						className='text-3xl md:text-4xl font-bold mb-3 font-space-mono
-                                  text-gray-900 dark:text-gray-100
-                                  hover:text-gray-800 dark:hover:text-gray-50
-                                  transition-colors duration-300'
-					>
-						Technical Skills
+		<section id='skills' ref={sectionRef} className='py-20 sm:py-28'>
+			<div className='mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'>
+				<div className='mb-12 text-center'>
+					<p className='mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-brand'>
+						Skills
+					</p>
+					<h2 className='font-display text-3xl font-bold sm:text-4xl'>
+						My technical <span className='text-gradient-accent'>toolbox</span>
 					</h2>
-					<p className='text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-sm'>
-						Technologies and tools I use to build robust, scalable applications
+					<p className='mx-auto mt-3 max-w-2xl text-muted-foreground'>
+						Technologies and tools I use to build robust, scalable applications.
 					</p>
 				</div>
 
-				{/* Mobile Carousel */}
-				<div className='md:hidden relative'>
-					<div className='overflow-hidden'>
-						<AnimatePresence mode='wait' initial={false}>
-							<motion.div
-								key={currentSlide}
-								initial={{ opacity: 0, x: 100 }}
-								animate={{ opacity: 1, x: 0 }}
-								exit={{ opacity: 0, x: -100 }}
-								transition={{ duration: 0.3 }}
-								drag='x'
-								dragConstraints={{ left: 0, right: 0 }}
-								dragElastic={0.2}
-								onDragEnd={handleDragEnd}
-								className='w-full cursor-grab active:cursor-grabbing'
-							>
-								{(() => {
-									const category = skillsConfig[currentSlide];
-									const categoryHoverColor =
-										'group-hover:border-gray-400 dark:group-hover:border-gray-600 group-hover:shadow-gray-200 dark:group-hover:shadow-gray-900/50';
-
-									return (
-										<div
-											className={`bg-white dark:bg-[#101010] rounded-xl p-5
-                                   border-2 ${category.accentColor} ${category.hoverColor}
-                                   shadow-sm hover:shadow-lg transition-all duration-300`}
-										>
-											{/* Category Header */}
-											<div className='flex items-center gap-3 mb-4'>
-												{
-													CategoryIcons[
-														category.title as keyof typeof CategoryIcons
-													]
-												}
-												<h3 className='text-base font-semibold text-gray-800 dark:text-gray-100'>
-													{category.title}
-												</h3>
-											</div>
-
-											{/* Skills Grid */}
-											<div className='grid grid-cols-3 gap-3'>
-												{category.items.map((item, itemIndex) => (
-													<div
-														key={itemIndex}
-														className='flex flex-col items-center gap-2 p-2 rounded-lg
-                                         hover:bg-gray-50 dark:hover:bg-gray-800/50
-                                         transition-all duration-300 cursor-pointer
-                                         group'
-													>
-														<div
-															className={`w-10 h-10 rounded-lg flex items-center justify-center
-                                          bg-gray-50 dark:bg-gray-800
-                                          border border-gray-200 dark:border-gray-700
-                                          ${categoryHoverColor}
-                                          group-hover:shadow-md
-                                          transition-all duration-300`}
-														>
-															{item.isText ? (
-																<span
-																	className={`text-white text-xs font-bold px-1.5 py-0.5 rounded ${item.color}`}
-																>
-																	{item.name.slice(0, 2)}
-																</span>
-															) : item.icon ? (
-																<Image
-																	src={item.icon}
-																	alt={item.name}
-																	width={24}
-																	height={24}
-																	className={`w-6 h-6 object-contain
-                                               ${
-																									theme === 'dark' &&
-																									isDarkIcon(item.icon)
-																										? 'filter invert brightness-0 contrast-100'
-																										: ''
-																								}`}
-																/>
-															) : (
-																<span
-																	className={`text-white text-xs font-bold px-1.5 py-0.5 rounded ${item.color}`}
-																>
-																	{item.name.slice(0, 2)}
-																</span>
-															)}
-														</div>
-														<span
-															className='text-xs font-medium text-center
-                                         text-gray-600 dark:text-gray-400
-                                         group-hover:text-gray-900 dark:group-hover:text-gray-100
-                                         transition-colors duration-300 leading-tight'
-														>
-															{item.name}
-														</span>
-													</div>
-												))}
-											</div>
-										</div>
-									);
-								})()}
-							</motion.div>
-						</AnimatePresence>
-					</div>
-
-					{/* Navigation Buttons */}
-					<div className='flex items-center justify-center gap-4 mt-6'>
-						<button
-							onClick={prevSlide}
-							className='p-2 rounded-full bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 hover:border-gray-900 dark:hover:border-gray-300 transition-all duration-300 shadow-md hover:shadow-lg'
-							aria-label='Previous slide'
-						>
-							<ChevronLeft className='w-5 h-5 text-gray-700 dark:text-gray-300' />
-						</button>
-
-						{/* Dots Indicator */}
-						<div className='flex gap-2'>
-							{skillsConfig.map((_, index) => (
-								<button
-									key={index}
-									onClick={() => setCurrentSlide(index)}
-									className={`h-2 rounded-full transition-all duration-300 ${
-										index === currentSlide
-											? 'w-8 bg-gray-900 dark:bg-gray-100'
-											: 'w-2 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500'
-									}`}
-									aria-label={`Go to slide ${index + 1}`}
-								/>
-							))}
-						</div>
-
-						<button
-							onClick={nextSlide}
-							className='p-2 rounded-full bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 hover:border-gray-900 dark:hover:border-gray-300 transition-all duration-300 shadow-md hover:shadow-lg'
-							aria-label='Next slide'
-						>
-							<ChevronRight className='w-5 h-5 text-gray-700 dark:text-gray-300' />
-						</button>
-					</div>
-				</div>
-
-				{/* Desktop Grid Layout */}
-				<div className='hidden md:grid grid-cols-1 md:grid-cols-2 gap-6'>
-					{skillsConfig.map((category, index) => {
-						const categoryHoverColor =
-							'group-hover:border-gray-400 dark:group-hover:border-gray-600 group-hover:shadow-gray-200 dark:group-hover:shadow-gray-900/50';
-
+				<div className='grid gap-6 md:grid-cols-2'>
+					{skillsConfig.map((category) => {
+						const Icon = category.icon;
 						return (
 							<div
-								key={index}
-								className={`bg-white dark:bg-[#101010] rounded-xl p-5
-                               border-2 ${category.accentColor} ${category.hoverColor}
-                               shadow-sm hover:shadow-lg transition-all duration-300`}
+								key={category.title}
+								className='rounded-2xl border border-border bg-card/70 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-brand/40'
 							>
-								{/* Category Header */}
-								<div className='flex items-center gap-3 mb-4'>
-									{CategoryIcons[category.title as keyof typeof CategoryIcons]}
-									<h3 className='text-base font-semibold text-gray-800 dark:text-gray-100'>
+								<div className='mb-5 flex items-center gap-3'>
+									<div className='grid h-10 w-10 place-items-center rounded-lg bg-brand/10 text-brand'>
+										<Icon className='h-5 w-5' />
+									</div>
+									<h3 className='font-display text-lg font-semibold'>
 										{category.title}
 									</h3>
 								</div>
 
-								{/* Compact Grid */}
-								<div className='grid grid-cols-3 sm:grid-cols-4 gap-3'>
-									{category.items.map((item, itemIndex) => (
+								<div className='grid grid-cols-3 gap-3 sm:grid-cols-4'>
+									{category.items.map((item) => (
 										<div
-											key={itemIndex}
-											className='flex flex-col items-center gap-2 p-2 rounded-lg
-                                     hover:bg-gray-50 dark:hover:bg-gray-800/50
-                                     transition-all duration-300 cursor-pointer
-                                     group'
+											key={item.name}
+											className='group flex flex-col items-center gap-2 rounded-lg p-2 transition-colors hover:bg-secondary/60'
 										>
-											<div
-												className={`w-10 h-10 rounded-lg flex items-center justify-center
-                                      bg-gray-50 dark:bg-gray-800
-                                      border border-gray-200 dark:border-gray-700
-                                      ${categoryHoverColor}
-                                      group-hover:shadow-md
-                                      transition-all duration-300`}
-											>
-												{item.isText ? (
-													<span
-														className={`text-white text-xs font-bold px-1.5 py-0.5 rounded ${item.color}`}
-													>
-														{item.name.slice(0, 2)}
-													</span>
-												) : item.icon ? (
-													<Image
-														src={item.icon}
-														alt={item.name}
-														width={24}
-														height={24}
-														className={`w-6 h-6 object-contain
-                                           ${
-																							theme === 'dark' &&
-																							isDarkIcon(item.icon)
-																								? 'filter invert brightness-0 contrast-100'
-																								: ''
-																						}`}
-													/>
-												) : (
-													<span
-														className={`text-white text-xs font-bold px-1.5 py-0.5 rounded ${item.color}`}
-													>
-														{item.name.slice(0, 2)}
-													</span>
-												)}
+											<div className='grid h-12 w-12 place-items-center rounded-xl border border-border bg-background transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-brand/50 group-hover:shadow-lg group-hover:shadow-brand/10'>
+												<Image
+													src={item.icon}
+													alt={item.name}
+													width={28}
+													height={28}
+													className={iconClass(item.icon)}
+												/>
 											</div>
-											<span
-												className='text-xs font-medium text-center
-                                     text-gray-600 dark:text-gray-400
-                                     group-hover:text-gray-900 dark:group-hover:text-gray-100
-                                     transition-colors duration-300 leading-tight'
-											>
+											<span className='text-center text-xs font-medium leading-tight text-muted-foreground transition-colors group-hover:text-foreground'>
 												{item.name}
 											</span>
 										</div>
@@ -370,103 +157,29 @@ export default function SkillsSection() {
 						);
 					})}
 				</div>
+
+				{/* Marquee strip */}
+				<div className='relative mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]'>
+					<div
+						className='flex w-max animate-marquee items-center gap-10'
+						style={{ ['--marquee-duration' as string]: '35s' }}
+					>
+						{[...allSkills, ...allSkills].map((item, i) => (
+							<Image
+								key={`${item.name}-${i}`}
+								src={item.icon}
+								alt=''
+								aria-hidden='true'
+								width={32}
+								height={32}
+								className={`h-8 w-8 flex-shrink-0 object-contain opacity-50 grayscale transition hover:opacity-100 hover:grayscale-0 ${
+									isDark && isDarkIcon(item.icon) ? 'brightness-0 invert' : ''
+								}`}
+							/>
+						))}
+					</div>
+				</div>
 			</div>
 		</section>
 	);
 }
-
-// Category Header Icons
-const CategoryIcons = {
-	Frontend: (
-		<div
-			className='p-2 bg-gray-100 dark:bg-gray-800 rounded-lg
-                      group-hover:bg-gray-200 dark:group-hover:bg-gray-700
-                      transition-all duration-300'
-		>
-			<svg
-				className='w-6 h-6 text-gray-700 dark:text-gray-300
-                          group-hover:text-gray-900 dark:group-hover:text-gray-100
-                          transition-colors duration-300'
-				fill='none'
-				stroke='currentColor'
-				viewBox='0 0 24 24'
-			>
-				<path
-					strokeLinecap='round'
-					strokeLinejoin='round'
-					strokeWidth={2}
-					d='M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z'
-				/>
-			</svg>
-		</div>
-	),
-	Backend: (
-		<div
-			className='p-2 bg-gray-100 dark:bg-gray-800 rounded-lg
-                      group-hover:bg-gray-200 dark:group-hover:bg-gray-700
-                      transition-all duration-300'
-		>
-			<svg
-				className='w-6 h-6 text-gray-700 dark:text-gray-300
-                          group-hover:text-gray-900 dark:group-hover:text-gray-100
-                          transition-colors duration-300'
-				fill='none'
-				stroke='currentColor'
-				viewBox='0 0 24 24'
-			>
-				<path
-					strokeLinecap='round'
-					strokeLinejoin='round'
-					strokeWidth={2}
-					d='M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01'
-				/>
-			</svg>
-		</div>
-	),
-	Database: (
-		<div
-			className='p-2 bg-gray-100 dark:bg-gray-800 rounded-lg
-                      group-hover:bg-gray-200 dark:group-hover:bg-gray-700
-                      transition-all duration-300'
-		>
-			<svg
-				className='w-6 h-6 text-gray-700 dark:text-gray-300
-                          group-hover:text-gray-900 dark:group-hover:text-gray-100
-                          transition-colors duration-300'
-				fill='none'
-				stroke='currentColor'
-				viewBox='0 0 24 24'
-			>
-				<path
-					strokeLinecap='round'
-					strokeLinejoin='round'
-					strokeWidth={2}
-					d='M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4'
-				/>
-			</svg>
-		</div>
-	),
-	'Cloud & DevOps': (
-		<div
-			className='p-2 bg-gray-100 dark:bg-gray-800 rounded-lg
-                      group-hover:bg-gray-200 dark:group-hover:bg-gray-700
-                      transition-all duration-300'
-		>
-			<svg
-				className='w-6 h-6 text-gray-700 dark:text-gray-300
-                          group-hover:text-gray-900 dark:group-hover:text-gray-100
-                          transition-colors duration-300'
-				fill='none'
-				stroke='currentColor'
-				viewBox='0 0 24 24'
-			>
-				<path
-					strokeLinecap='round'
-					strokeLinejoin='round'
-					strokeWidth={2}
-					d='M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z'
-				/>
-			</svg>
-		</div>
-	),
-};

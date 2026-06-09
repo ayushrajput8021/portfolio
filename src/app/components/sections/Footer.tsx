@@ -100,28 +100,20 @@ export default function Footer() {
 	];
 
 	return (
-		<footer className='relative pt-8 pb-8 border-t border-gray-200 dark:border-gray-800'>
-			<div className='max-w-4xl mx-auto px-4'>
+		<footer className='relative border-t border-border py-10'>
+			<div className='mx-auto max-w-4xl px-4'>
 				{/* Social Links */}
-				<div className='flex flex-wrap justify-center gap-2 mb-6'>
+				<div className='mb-6 flex flex-wrap justify-center gap-2'>
 					{socialLinks.map((link, index) => (
 						<a
 							key={index}
 							href={link.href}
 							target='_blank'
 							rel='noopener noreferrer'
-							className='flex items-center gap-2 px-3 py-2 rounded-lg
-                         bg-white dark:bg-gray-900
-                         border border-gray-300 dark:border-gray-700
-                         text-gray-700 dark:text-gray-300
-                         hover:bg-gray-900 dark:hover:bg-gray-100
-                         hover:text-white dark:hover:text-black
-                         hover:border-gray-900 dark:hover:border-gray-100
-                         hover:scale-105
-                         transition-all duration-300 text-xs font-medium group'
+							className='group flex items-center gap-2 rounded-lg border border-border bg-card/60 px-3 py-2 text-xs font-medium text-muted-foreground transition-all duration-300 hover:border-brand/60 hover:text-brand'
 							aria-label={link.label}
 						>
-							<span className='group-hover:scale-110 transition-transform duration-300'>
+							<span className='transition-transform duration-300 group-hover:scale-110'>
 								{link.icon}
 							</span>
 							<span className='hidden sm:inline'>{link.label}</span>
@@ -130,12 +122,10 @@ export default function Footer() {
 				</div>
 
 				{/* Copyright */}
-				<p
-					className='text-center text-gray-600 dark:text-gray-400 text-xs
-                               hover:text-gray-900 dark:hover:text-gray-100
-                               transition-colors duration-300'
-				>
-					© {currentYear} Ayush Rajput • All rights reserved
+				<p className='text-center text-xs text-muted-foreground'>
+					© {currentYear}{' '}
+					<span className='font-semibold text-foreground'>Ayush Rajput</span> •
+					Built with Next.js &amp; Tailwind
 				</p>
 			</div>
 		</footer>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { Sora } from 'next/font/google';
 import './globals.css';
 import { siteConfig } from '@/config/site-config';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -12,6 +13,16 @@ const nunito = localFont({
 	src: './fonts/Nunito-Regular.ttf',
 	weight: 'normal',
 	style: 'normal',
+	variable: '--font-nunito',
+	display: 'swap',
+});
+
+// Bold geometric display face for headlines.
+const sora = Sora({
+	subsets: ['latin'],
+	weight: ['500', '600', '700', '800'],
+	variable: '--font-display',
+	display: 'swap',
 });
 
 export const metadata: Metadata = siteConfig;
@@ -58,8 +69,15 @@ export default function RootLayout({
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 				/>
 			</head>
-			<body className={`${nunito.className} antialiased`}>
-				<ThemeProvider attribute='class' defaultTheme='light' enableColorScheme>
+			<body
+				className={`${nunito.variable} ${sora.variable} font-sans antialiased`}
+			>
+				<ThemeProvider
+					attribute='class'
+					defaultTheme='dark'
+					enableSystem={false}
+					enableColorScheme
+				>
 					<AnalyticsProvider>{children}</AnalyticsProvider>
 				</ThemeProvider>
 				<Analytics />
