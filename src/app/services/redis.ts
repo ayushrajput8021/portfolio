@@ -1,5 +1,6 @@
 import { Redis } from '@upstash/redis';
 import type { Project } from '../components/sections/ProjectSection';
+import { slugify } from '../utils/slug';
 
 const redis = Redis.fromEnv();
 
@@ -24,6 +25,19 @@ export const redisService = {
 			return projects.find((p) => p.title === title) || null;
 		} catch (error) {
 			console.error('Error fetching project from Redis:', error);
+			return null;
+		}
+	},
+
+	// Get a single project by its slug (matches the slug field or slugified title)
+	async getProjectBySlug(slug: string): Promise<Project | null> {
+		try {
+			const projects = await this.getAllProjects();
+			return (
+				projects.find((p) => (p.slug ?? slugify(p.title)) === slug) || null
+			);
+		} catch (error) {
+			console.error('Error fetching project by slug from Redis:', error);
 			return null;
 		}
 	},

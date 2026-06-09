@@ -36,6 +36,13 @@ export interface Project {
 	approach?: string;
 	results?: string[];
 	highlights?: string[];
+	metrics?: ProjectMetric[];
+}
+
+// Headline metric card shown on the case-study page (e.g. "40%" / "faster loads")
+export interface ProjectMetric {
+	value: string;
+	label: string;
 }
 
 function ProjectCard({ project }: { project: Project }) {
