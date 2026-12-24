@@ -1,68 +1,65 @@
-import { BriefcaseBusiness, Mail, Zap } from 'lucide-react';
-import { GITHUB_URL } from '../utils/constants';
+import { CalendarDays, Clock3, MessagesSquare } from 'lucide-react';
 
-// The work is from Ayush’s résumé. Follow-up questions and demos explore
-// decisions he would make next, without claiming measured results.
 export const productCases = [
 	{
-		id: 'charging',
-		name: 'EV charging',
-		icon: Zap,
-		source: 'IntelliSQR · React Native',
-		title: 'Peer-to-peer EV charging',
-		need: 'Owners can list a charger they’re willing to share. Drivers can find one nearby.',
-		owned: 'I built the React Native app and published it on the App Store and Google Play.',
-		next: 'I’d check how often a driver finds a charger but can’t plug in.',
-		interview: 'What did you own on the EV charging app?',
-		answer:
-			'I built the app for both sides. Owners could share their chargers and drivers could find one nearby. I took it through both app stores.',
-		followUp:
-			'I’d want to hear from drivers who found a charger but couldn’t use it. A map pin alone doesn’t tell us whether the trip worked.',
-		demo: 'Charger finder',
-		issue: 'The nearest charger doesn’t fit the driver’s car.',
-		change: 'Match the plug first, then sort compatible chargers by distance.',
-		check:
-			'Track failed charging visits alongside searches that return no results.',
+		id: 'queue',
+		name: 'Clinics',
+		icon: Clock3,
+		source: 'Clinic queue · Two published iOS apps',
+		title: 'When should I leave for the clinic?',
+		need: '“You’re fifth in line” doesn’t help much when the doctor is running late and you’re still at home.',
+		owned: 'I built a queue that accounts for emergencies, walk-ins and doctor breaks. The patient app uses travel time to suggest when to leave.',
+		benefit: 'Patients can follow the queue from home, even without installing the app.',
+		noteTitle: 'A clinic queue you can follow from home',
+		note: 'I built the patient and staff apps, both published on the App Store. The tricky part was deciding who goes next when a walk-in is already waiting and an earlier booking is still on the way. The queue uses arrival times and clinical priority to work that out.',
+		interview: 'How can patients tell when to leave home if the doctor is running late?',
+		demo: 'Clinic tracker',
+		scenario: 'You live 20 minutes from the clinic. What happens to your plans if the doctor takes a break?',
+		action: 'Add a 15-minute break',
+		rows: [
+			['Estimated turn', '10:30 am', '10:45 am'],
+			['Leave home at', '10:10 am', '10:25 am'],
+		],
 	},
 	{
-		id: 'sales',
-		name: 'Field sales',
-		icon: BriefcaseBusiness,
-		source: 'IntelliSQR · Node.js and PostgreSQL',
-		title: 'A sales app for field teams',
-		need: 'Sales reps use the app to manage leads, track sales and find training material between visits.',
-		owned: 'I designed the PostgreSQL schema and built the Node.js backend for the mobile app.',
-		next: 'I’d check whether a rep can pick up a lead where a teammate left off.',
-		interview: 'How did you support a sales team working in the field?',
-		answer:
-			'I designed the data model and built the Node.js backend. Reps could manage leads, track sales and access training from their phones.',
-		followUp:
-			'I’d sit with two reps during a handoff. Can the second rep see what the first promised and when to call back?',
-		demo: 'Sales handoff',
-		issue: 'A rep logs a call offline. Their teammate still sees it as overdue.',
-		change:
-			'Save the call on the phone. When the connection returns, retry with the same call ID to prevent duplicates.',
-		check: 'Disconnect one phone during sync, then reconnect it. Both phones should show exactly one call.',
+		id: 'orders',
+		name: 'Hotels',
+		icon: MessagesSquare,
+		source: 'AI concierge · Hotel pilot',
+		title: 'One breakfast. Two confirmations.',
+		need: 'A guest orders breakfast on WhatsApp and replies “yes” twice. How many orders should reach the kitchen?',
+		owned: 'I built an AI concierge that checks the guest, confirms the price and passes a single order to staff.',
+		benefit: 'Guests can order in the same chat where they asked about the menu.',
+		noteTitle: 'From a WhatsApp chat to room service',
+		note: 'For a hotel pilot, I built an AI concierge and a staff app. How do you catch a chatbot that says “Order confirmed” when the kitchen has no order? I wrote tests that replay the conversation and check whether the system actually created the order.',
+		interview: 'Can guests order room service through WhatsApp?',
+		demo: 'Room service',
+		scenario: 'The guest has checked the price for one breakfast. Send the same confirmation twice.',
+		action: 'Send “yes” twice',
+		rows: [
+			['Guest replies', 'Waiting', '2 replies'],
+			['Kitchen queue', 'No orders', '1 breakfast'],
+		],
 	},
 	{
-		id: 'spam',
-		name: 'Spam filter',
-		icon: Mail,
-		source: 'Personal project · Python and FastAPI',
-		title: 'Email spam classification',
-		need: 'The challenge is catching junk mail while keeping legitimate messages in the inbox.',
-		owned: 'I built a Python classifier and served its predictions through a FastAPI endpoint.',
-		next: 'I’d review legitimate mail flagged as spam before changing the cutoff.',
-		interview: 'How would you know whether your spam filter was good enough?',
-		answer:
-			'I built the classifier and served it through FastAPI. I’d test it on real mail and spam separately.',
-		followUp:
-			'A missed invoice can cost more than a stray ad. I’d review false positives first, then check how much spam gets through at a safer cutoff.',
-		demo: 'Inbox review',
-		issue: 'A legitimate invoice lands in spam.',
-		change: 'Send borderline messages to a review queue where users can restore them.',
-		check:
-			'Run the same labeled emails through both versions. Count missed spam and wrongly flagged mail separately.',
+		id: 'shifts',
+		name: 'Home care',
+		icon: CalendarDays,
+		source: 'Home care · Scheduling',
+		title: 'Who gets the last available slot?',
+		need: 'Two coordinators see the same caregiver free at 9 am. Both are about to promise that visit to a family.',
+		owned: 'I built a shared calendar that checks availability again as each booking is saved, even when both arrive together.',
+		benefit: 'Only one family gets the slot. The other coordinator can arrange cover.',
+		noteTitle: 'A voice note for the family',
+		note: 'I built the caregiver app and the agency’s scheduling dashboard. After a visit, a caregiver can record a voice note offline. Once the phone reconnects, the app turns the recording into a short WhatsApp update for the family.',
+		interview: 'How do we keep two coordinators from booking the same caregiver?',
+		demo: 'Care schedule',
+		scenario: 'Two coordinators try to book the same caregiver for different families at 9 am.',
+		action: 'Book both visits',
+		rows: [
+			['First coordinator', '9 am free', '9 am booked'],
+			['Second coordinator', '9 am free', 'Slot taken'],
+		],
 	},
 ] as const;
 
@@ -80,15 +77,9 @@ export function CaseNotes({ item }: { item: ProductCase }) {
 				<dd>{item.owned}</dd>
 			</div>
 			<div>
-				<dt>Next</dt>
-				<dd>{item.next}</dd>
+				<dt>Benefit</dt>
+				<dd>{item.benefit}</dd>
 			</div>
 		</dl>
 	);
-}
-
-export function evidenceLink(item: ProductCase) {
-	return item.id === 'spam'
-		? { href: GITHUB_URL + '/spam-email', label: 'View classifier code' }
-		: { href: '#experience', label: 'View experience' };
 }

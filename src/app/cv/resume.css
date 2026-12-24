@@ -405,6 +405,9 @@
 .cv #work {
 	background: var(--surface);
 }
+.cv .work-list article {
+	scroll-margin-top: calc(var(--head) + 16px);
+}
 .cv .work-list {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
@@ -416,8 +419,7 @@
 	margin-top: 18px;
 	max-width: 55ch;
 }
-.cv #experience,
-.cv #skills {
+.cv #experience {
 	display: grid;
 	grid-template-columns: 37% 1fr;
 	gap: var(--space-column);
@@ -450,27 +452,93 @@
 	font-weight: 600;
 }
 .cv #skills {
-	background: var(--surface);
-	align-items: center;
-}
-.cv #skills a {
-	display: flex;
-	width: fit-content;
-	color: var(--accent);
-}
-.cv #skills p + a {
-	margin-top: 18px;
-}
-.cv #skills a:hover {
-	text-decoration: underline;
-}
-.cv #skills dl > div {
 	display: grid;
-	grid-template-columns: 32% 1fr;
-	gap: 10px;
+	grid-template-columns: 2fr 3fr;
+	gap: 32px 6%;
+	align-items: center;
+	background: var(--surface);
+	padding-inline: max(var(--margin), (100vw - 1120px)/2);
 }
-.cv #skills dl > div + div {
-	margin-top: var(--space-rows);
+.cv #skills h2, .cv .skill-links { grid-column: 1 / -1; }
+.cv #skills h2 em { font: 700 1.18em/1 Signature, cursive; color: var(--accent); }
+.cv .skill-index button {
+	width: 100%;
+	padding: 14px 8px;
+	text-align: left;
+	gap: 16px;
+	border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.cv .skill-index button svg:first-child { width: 23px; height: 23px; }
+.cv .skill-index button svg:last-child { margin-left: auto; opacity: 0; }
+.cv .skill-index button:is([aria-pressed=true], :hover, :focus-visible) { color: var(--accent); }
+.cv .skill-index button[aria-pressed=true] { border-color: currentColor; }
+.cv .skill-index button[aria-pressed=true] svg:last-child { opacity: 1; }
+.cv .skill-index small, .cv .skill-page small {
+	display: block;
+	font: 400 14px/1.5 var(--body);
+	margin-top: 4px;
+	color: var(--ink);
+	opacity: .82;
+}
+.cv .skill-page {
+	display: grid;
+	--pen: #904226;
+	position: relative;
+	background: #fff1cf;
+	color: #33281d;
+	padding: clamp(24px, 3vw, 48px);
+	border-radius: 4px 4px 24px 4px;
+	box-shadow: 0 10px 20px #24130018, 3px 4px #dfc99e;
+	font-size: 16px;
+}
+.cv .skill-page::before {
+	content: '';
+	position: absolute;
+	width: 108px;
+	height: 29px;
+	top: -14px;
+	left: calc(50% - 54px);
+	background: #ecb548af;
+	transform: rotate(-4deg);
+	clip-path: polygon(1% 0,100% 0,98% 25%,100% 45%,98% 66%,100% 100%,0 100%,2% 70%,0 53%,2% 35%);
+}
+.cv .skill-page h3 { font: 600 clamp(24px, 2.35vw, 36px)/1.15 Lora, serif; }
+.cv .skill-page small { display: none; color: inherit; }
+.cv .skill-sketch {
+	padding: 15px 8px;
+	margin: 24px 0;
+	background: repeating-linear-gradient(#8a643b15 0 1px, transparent 1px 18px),
+		repeating-linear-gradient(90deg,#8a643b15 0 1px,transparent 1px 18px);
+	font: 700 clamp(21px, 2.2vw, 30px)/1.1 Signature, cursive;
+}
+.cv .skill-sketch > div {
+	display: grid;
+	grid-template-columns: 1fr 24% 1fr;
+	align-items: center;
+	text-align: center;
+	gap: 8px;
+	min-height: 62px;
+}
+.cv .skill-arrow { color: var(--pen); font-size: .88em; transform: rotate(-3deg); }
+.cv .skill-arrow svg { width: 100%; height: auto; stroke-width: 2.5; }
+.cv .skill-sketch span:last-child { background: linear-gradient(-2deg,transparent 14%, #ffda70 14% 45%,transparent 45%); }
+.cv .skill-links { display: flex; flex-wrap: wrap; gap: 0 30px; font-size: 16px; }
+.cv .skill-links a { color: var(--accent); }
+.cv .skill-links a:hover { text-decoration: underline; }
+@media (max-width: 900px) {
+	.cv #skills { grid-template-columns: 1fr; padding-block: 46px; gap: 24px; }
+	.cv .skill-index { display: flex; flex-wrap: wrap; gap: 0 16px; }
+	.cv .skill-index button { width: auto; gap: 6px; font-size: 14px; padding: 4px 0; }
+	.cv .skill-index button svg:first-child { width: 17px; height: 17px; }
+	.cv .skill-index button svg:last-child, .cv .skill-index small { display: none; }
+	.cv .skill-page small { display: block; margin-top: 14px; }
+	.cv .skill-page { padding: 26px 20px; }
+	.cv .skill-sketch { padding: 4px 0; margin: 16px 0; }
+	.cv .skill-sketch > div { min-height: 56px; }
+}
+@media (max-width: 360px) {
+	.cv .skill-index button svg:first-child { display: none; }
+	.cv .skill-sketch { font-size: 19px; }
 }
 .cv dt {
 	font-weight: 700;
@@ -613,11 +681,13 @@
 .brief-answers {
 	display: grid;
 }
-.brief-answers article {
+.brief-answers article,
+.skill-page article {
 	grid-area: 1 / 1;
 	visibility: hidden;
 }
-.brief-answers article[aria-hidden='false'] {
+.brief-answers article[aria-hidden='false'],
+.skill-page article[aria-hidden='false'] {
 	visibility: visible;
 }
 .brief-tool article > p {
@@ -1002,8 +1072,7 @@
 	margin: 0;
 }
 .cv.letter #work,
-.cv.letter #experience,
-.cv.letter #skills {
+.cv.letter #experience {
 	padding-inline: max(var(--margin), (100vw - 810px)/2);
 	display: block;
 }
@@ -1011,8 +1080,7 @@
 	display: block;
 }
 .cv.letter .work-list article,
-.cv.letter #experience ol,
-.cv.letter #skills dl {
+.cv.letter #experience ol {
 	margin-top: 40px;
 }
 .cv.brief #work {
@@ -1134,8 +1202,7 @@
 	.cv .work-list p {
 		margin: 0;
 	}
-	.cv #experience,
-	.cv #skills {
+	.cv #experience {
 		grid-template-columns: 1fr;
 	}
 	.note .postmark img {
@@ -1235,8 +1302,7 @@
 	.cv #experience li + li {
 		margin-top: var(--space-entry-mobile);
 	}
-	.cv #experience,
-	.cv #skills {
+	.cv #experience {
 		gap: var(--space-compact);
 	}
 	.cv .end-links {
@@ -1275,7 +1341,7 @@
 	.cv.brief .current-role {
 		position: static;
 	}
-	.cv.brief :is(#experience, #skills) {
+	.cv.brief #experience {
 		grid-template-columns: 1fr;
 	}
 	.cv.brief .work-list {
@@ -1416,10 +1482,7 @@
 	.cv.brief .touch svg {
 		display: none;
 	}
-	.cv.brief #skills dl > div {
-		grid-template-columns: 1fr;
-		gap: var(--space-inset);
-	}
+
 	.cv .touch {
 		padding-inline: 10px;
 	}
@@ -1456,8 +1519,7 @@
 	}
 	@supports (animation-timeline: view()) {
 		.cv:not(.brief) .work-list article,
-		.cv:not(.brief) #experience li,
-		.cv:not(.brief) #skills dl {
+		.cv:not(.brief) #experience li {
 			animation: cv-arrive linear both;
 			animation-timeline: view();
 			animation-range: entry 0% entry 50%;

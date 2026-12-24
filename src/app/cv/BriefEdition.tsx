@@ -6,24 +6,19 @@ import {
 	ArrowDownRight,
 	ArrowLeft,
 	ArrowRight,
-	ArrowUpRight,
-	Check,
 	ChevronRight,
-	CloudOff,
-	Mail,
 	MessagesSquare,
 	RefreshCw,
-	Zap,
 } from 'lucide-react';
 import type { Edition } from './designs';
 import { installReferenceReveals } from './reveals';
-import { CaseNotes, evidenceLink, productCases, type ProductCase } from './ProductCases';
+import { CaseNotes, productCases, type ProductCase } from './ProductCases';
 import portrait from '../images/ayush-delhi.webp';
 import avatar from '../images/avatar.jpeg';
 
-type Choice = { index: number; choose: (i: number) => void };
+type Choice = { index: number; choose: (i: number) => void; experience: string };
 
-function Choices({ index, choose }: Choice) {
+function Choices({ index, choose }: Pick<Choice, 'index' | 'choose'>) {
 	return (
 		<div className='topics' role='group' aria-label='Explore my work'>
 			{productCases.map(({ id, name, icon: Icon }, i) => (
@@ -38,10 +33,9 @@ function Choices({ index, choose }: Choice) {
 }
 
 function Evidence({ item }: { item: ProductCase }) {
-	const { href, label } = evidenceLink(item);
 	return (
-		<a className='text-link' href={href}>
-			{label} {href.startsWith('#') ? <ArrowDownRight /> : <ArrowUpRight />}
+		<a className='text-link' href={`#${item.id}`}>
+			See what I delivered <ArrowDownRight />
 		</a>
 	);
 }
@@ -52,11 +46,10 @@ function FieldNotes(props: Choice) {
 		<>
 			<div className='intro'>
 				<h1>
-					Full-stack <em>AI engineer.</em>
+					Full-stack <em>product engineer.</em>
 				</h1>
 				<p>
-					At IntelliSQR, I work on the app drivers use to find EV chargers and the systems field teams use
-					to track sales. I own features through release and beyond.
+					I have <strong>{props.experience} of experience</strong> building apps for businesses. Here’s how care teams, hotels and clinics use my work.
 				</p>
 				<a className='text-link' href='#work'>
 					See my work <ArrowDownRight />
@@ -86,89 +79,23 @@ function FieldNotes(props: Choice) {
 	);
 }
 
-// These are interactive examples of proposed improvements, using local sample data.
-function Demo({ id }: { id: ProductCase['id'] }) {
+// Illustrative scenarios with fictional inputs, independent of client systems.
+function Demo({ item }: { item: ProductCase }) {
 	const [active, setActive] = useState(false);
-	if (id === 'charging') {
-		return (
-			<>
-				<div className='demo-line'>
-					<Zap /> Nearby chargers
-				</div>
-				<p>Your car takes a Type 2 plug.</p>
-				<button className='filter-plugs' aria-pressed={active} onClick={() => setActive(!active)}>
-					{active && <Check />} Type 2 only
-				</button>
-				<ul aria-live='polite'>
-					{[
-						['Garden Lane', 'CCS', '0.4'],
-						['Market Road', 'Type 2', '1.2'],
-						['North Gate', 'Type 2', '2.1'],
-					]
-						.filter(([, plug]) => !active || plug === 'Type 2')
-						.map(([place, plug, km]) => (
-							<li key={place}>
-								{place}
-								<small>
-									{plug} · {km} km
-								</small>
-							</li>
-						))}
-				</ul>
-			</>
-		);
-	}
-	if (id === 'sales') {
-		return (
-			<>
-				<div className='demo-line'>
-					{active ? (
-						<>
-							<Check /> Synced
-						</>
-					) : (
-						<>
-							<CloudOff /> Offline
-						</>
-					)}
-				</div>
-				<p>Call completed at 10:15 am</p>
-				<dl aria-live='polite'>
-					<div>
-						<dt>My phone</dt>
-						<dd>{active ? 'Saved to the server' : 'Saved on this device'}</dd>
-					</div>
-					<div>
-						<dt>Teammate’s phone</dt>
-						<dd>{active ? 'Call completed at 10:15 am' : 'Call still due'}</dd>
-					</div>
-				</dl>
-				<button onClick={() => setActive(!active)}>
-					<RefreshCw />
-					{active ? 'Reset example' : 'Reconnect and sync'}
-				</button>
-			</>
-		);
-	}
 	return (
 		<>
-			<div className='demo-line' aria-live='polite'>
-				<Mail />
-				{active ? 'Inbox' : 'Spam folder'}
-			</div>
-			<p>Invoice for your last order</p>
-			<dl>
-				<div>
-					<dt>Model prediction</dt>
-					<dd>Spam</dd>
-				</div>
-				<div>
-					<dt>Review status</dt>
-					<dd aria-live='polite'>{active ? 'Restored and flagged for review' : 'Waiting for review'}</dd>
-				</div>
+			<p>{item.scenario}</p>
+			<dl aria-live='polite' aria-atomic='true' data-updated={active}>
+				{item.rows.map(([label, before, after]) => (
+					<div key={label}>
+						<dt>{label}</dt>
+						<dd>{active ? after : before}</dd>
+					</div>
+				))}
 			</dl>
 			<button onClick={() => setActive(!active)}>
-				{active ? 'Undo' : 'Move to inbox'} <ArrowRight />
+				{active ? <RefreshCw /> : <ArrowRight />}
+				{active ? 'Reset example' : item.action}
 			</button>
 		</>
 	);
@@ -180,13 +107,12 @@ function Lab(props: Choice) {
 		<>
 			<div className='intro'>
 				<h1>
-					After
+					Try it
 					<br />
-					<em>launch.</em>
+					<em>out.</em>
 				</h1>
 				<p>
-					I’m a full-stack AI engineer. Try three examples of how I’d test improvements to software I’ve
-					built.
+					I have <strong>{props.experience} of experience</strong> building apps. Try these examples with fictional data.
 				</p>
 				<Choices {...props} />
 			</div>
@@ -196,26 +122,16 @@ function Lab(props: Choice) {
 					<span>Example</span>
 				</div>
 				<div className='demo-body edition-answer' key={item.id}>
-					<Demo id={item.id} />
+					<div className='demo-line'>
+						<item.icon /> {item.name}
+					</div>
+					<Demo item={item} />
 				</div>
 			</div>
 			<div aria-live='polite' className='lab-answer'>
 				<article key={item.id} className='edition-answer'>
-					<h2>{item.issue}</h2>
-					<dl className='case-notes'>
-						<div>
-							<dt>My work</dt>
-							<dd>{item.owned}</dd>
-						</div>
-						<div>
-							<dt>What I’d change</dt>
-							<dd>{item.change}</dd>
-						</div>
-						<div>
-							<dt>How I’d test it</dt>
-							<dd>{item.check}</dd>
-						</div>
-					</dl>
+					<h2>{item.title}</h2>
+					<CaseNotes item={item} />
 					<Evidence item={item} />
 				</article>
 			</div>
@@ -233,8 +149,7 @@ function Conversation(props: Choice) {
 					<em>work.</em>
 				</h1>
 				<p>
-					I’m a full-stack AI engineer at IntelliSQR. Pick a topic to see what I built and how I’d decide
-					what to fix next.
+					I have <strong>{props.experience} of experience</strong> building apps. Pick a topic to see what I’ve built for founders.
 				</p>
 				<Choices {...props} />
 			</div>
@@ -244,14 +159,14 @@ function Conversation(props: Choice) {
 				</div>
 				<div aria-live='polite'>
 					<div className='thread edition-answer' key={item.id}>
-						<span>Hiring manager</span>
+						<span>Founder</span>
 						<p>{item.interview}</p>
 						<span>
 							<Image src={avatar} alt='' width={28} height={28} />
 							Ayush
 						</span>
-						<p>{item.answer}</p>
-						<p>{item.followUp}</p>
+						<p>{item.owned}</p>
+						<p>{item.benefit}</p>
 					</div>
 				</div>
 				<Evidence item={item} />
@@ -260,7 +175,7 @@ function Conversation(props: Choice) {
 	);
 }
 
-function Deck({ index, choose }: Choice) {
+function Deck({ index, choose, experience }: Choice) {
 	const item = productCases[index];
 	return (
 		<>
@@ -270,8 +185,7 @@ function Deck({ index, choose }: Choice) {
 					<br /> <em>work.</em>
 				</h1>
 				<p>
-					I’m a full-stack AI engineer in Delhi. I’ve shipped a mobile app, built a sales backend and led a
-					cloud migration at IntelliSQR.
+					I’m a product engineer in New Delhi with <strong>{experience} of experience</strong>. Here are three products I built with founders.
 				</p>
 				<a href='#experience' className='action'>
 					View experience <ArrowDownRight />
@@ -281,7 +195,7 @@ function Deck({ index, choose }: Choice) {
 				<div className='card-face'>
 					<div className='deck-tools'>
 						<span>
-							{item.id === 'spam' ? 'Personal' : 'IntelliSQR'} · {index + 1} / {productCases.length}
+							Freelance · {index + 1} / {productCases.length}
 						</span>
 						{[-1, 1].map((step) => (
 							<button
@@ -306,49 +220,40 @@ function Deck({ index, choose }: Choice) {
 	);
 }
 
-function Notebook({ experience, ...props }: Choice & { experience: string }) {
+function Notebook(props: Choice) {
 	const item = productCases[props.index];
 	return (
 		<>
 			<div className='intro'>
 				<h1>
-					Full-stack <em>AI engineer.</em>
+					Full-stack <em>product engineer.</em>
 				</h1>
 				<p>
-					I have <strong>{experience} of experience</strong> at IntelliSQR. I’ve shipped an EV charging app,
-					built a backend for field sales and led a migration from Azure to AWS.
+					I’m Ayush. I’ve spent <strong>{props.experience}</strong> building web and mobile apps.
+					I’ve worked with founders on five products, including a clinic queue and an AI concierge.
 				</p>
 			</div>
 			<div className='spread' data-ui>
 				<div className='draft-input'>
 					<Choices {...props} />
-					<div className='example' aria-live='polite'>
-						<span>{item.source}</span>
-						<h2>{item.title}</h2>
-						<p>{item.need}</p>
-						<p>{item.owned}</p>
+					<div className='examples' aria-live='polite'>
+						{productCases.map(example => (
+							<article key={example.id} className='example' aria-hidden={item !== example}>
+								<span>{example.source}</span>
+								<h2>{example.title}</h2>
+								<p>{example.need}</p>
+								<p>{example.owned}</p>
+							</article>
+						))}
 					</div>
 					<Evidence item={item} />
 				</div>
-				<div className='draft-plan' aria-live='polite'>
-					<article key={item.id} className='edition-answer'>
-						<h2>What I’d test next</h2>
-						<dl className='case-notes'>
-							<div>
-								<dt>A case to consider</dt>
-								<dd>{item.issue}</dd>
-							</div>
-							<div>
-								<dt>My approach</dt>
-								<dd>{item.change}</dd>
-							</div>
-							<div>
-								<dt>How I’d verify it</dt>
-								<dd>{item.check}</dd>
-							</div>
-						</dl>
-						<span>Ayush Rajput</span>
-					</article>
+				<div className='draft-plan'>
+					<div className='demo-title'>
+						<h2>{item.demo}</h2>
+						<span>Simulation</span>
+					</div>
+					<Demo key={item.id} item={item} />
 				</div>
 			</div>
 		</>

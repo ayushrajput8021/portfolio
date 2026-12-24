@@ -56,7 +56,7 @@
 .edition.cv .work-list article { display: block; padding: 0; background: none; border-radius: 0; }
 .edition.cv .work-list { gap: 4vw; }
 .edition .work-list article p { margin-top: 14px; }
-.edition.cv #experience, .edition.cv #skills { grid-template-columns: minmax(0, 34fr) minmax(0, 60fr); gap: 6%; }
+.edition.cv #experience { grid-template-columns: minmax(0, 34fr) minmax(0, 60fr); gap: 6%; }
 .edition.cv #experience li { grid-template-columns: minmax(145px, 25%) auto; }
 .edition .contact-links a { overflow-wrap: anywhere; }
 .edition.cv footer { padding-bottom: 116px; }
@@ -174,33 +174,17 @@
 	min-height: 50px;
 }
 .lab .demo button:hover { background: var(--color-accent-hover); }
-.lab .demo .filter-plugs { margin: 22px 0; }
-.lab .demo li {
-	background: transparent;
-	color: inherit;
-	display: flex;
-	align-items: center;
-	justify-content: start;
-	padding-block: 20px;
-	border-bottom: 1px solid var(--line);
-}
-.lab .demo small { margin-left: auto; color: var(--muted); font-size: 14px; }
 .lab .lab-answer h2 { font-size: clamp(25px,2.1vw,34px); margin-bottom: 24px; text-wrap: pretty; }
 .lab .case-notes { font-size: 16px; color: var(--muted); }
 .lab .case-notes dt { color: var(--ink); }
 .lab .text-link { margin-top: 20px; }
 .lab.cv #work { background: var(--surface); }
 .lab.cv #experience { background: var(--surface); }
-.lab.cv #skills { background: var(--paper); }
 .lab.cv #work h2 { font: 600 18px var(--body); color: var(--accent); letter-spacing: 0; }
 .lab .work-list article { border-top: 1px solid var(--line); padding-top: 24px; }
 .lab.cv footer .end-links { font-size: clamp(20px,2vw,30px); }
 
 @media (min-width: 901px) {
-	.lab.cv #skills { grid-template-columns: 38% 55%; }
-	.lab.cv #skills dl { display: grid; grid-template-columns: repeat(2,1fr); gap: 38px; }
-	.lab.cv #skills dl > div { display: block; margin: 0; }
-	.lab.cv #skills dt { color: var(--accent); margin-bottom: 8px; }
 	.lab.cv #experience { display: block; }
 	.lab.cv #experience .current-role { display: grid; grid-template-columns: 38% auto; gap: 0 6%; position: static; margin-bottom: 48px; }
 	.lab .current-role p { margin: 0; grid-row: span 2; }
@@ -297,11 +281,6 @@
 }
 
 @media (min-width: 901px) {
-	.deck.cv #skills { display: block; }
-	.deck.cv #skills a { display: inline-flex; margin-right: 32px; }
-	.deck.cv #skills dl { display: grid; grid-template-columns: repeat(4,1fr); gap: 2vw; margin-top: 40px; }
-	.deck.cv #skills dl > div { display: block; border-top: 1px solid var(--color-control-border); margin: 0; padding-top: 20px; }
-	.deck.cv #skills dt { font-size: 24px; color: var(--accent); margin-bottom: 8px; }
 }
 
 /* Notebook: a work sample paired with an investigation. */
@@ -321,15 +300,40 @@
 .draft-input { background: var(--panel); border-radius: 14px 0 0 14px; }
 .draft .topics button { font-size: 15px; padding: 0 12px; gap: 7px; border-radius: 8px; }
 .draft .topics button:not([aria-pressed=true]):hover { background: var(--paper); }
-.draft .example { margin: 22px 0; }
+.draft .examples { display: grid; margin: 22px 0; }
+.draft .example { grid-area: 1 / 1; }
+.draft .example[aria-hidden=true] { visibility: hidden; }
 .draft .example span { display: block; color: var(--accent); font-weight: 600; font-size: 14px; margin-bottom: 12px; }
 .draft .example h2 { font: 500 clamp(26px,2.1vw,34px)/1.2 Lora,serif; }
 .draft .example p { margin-top: 15px; }
-.draft-plan { background: #ffedc5; color: #36281b; border-radius: 0 14px 14px 0; }
-.draft-plan h2, .draft-plan article > span { font: 700 38px/1.15 Signature,cursive; letter-spacing: -.03em; }
-.draft-plan .case-notes { margin-block: 18px; gap: 12px; }
-.draft-plan .case-notes div { padding-top: 12px; border-top: 1px solid #4b3b2533; }
-.draft-plan article > span { display: block; text-align: right; font-size: 28px; transform: rotate(-3deg); }
+.draft-plan {
+	--color-focus-ring: #904226;
+	background: #ffedc5;
+	color: #36281b;
+	border-radius: 0 14px 14px 0;
+	display: flex;
+	flex-direction: column;
+	align-items: start;
+}
+.draft-plan .demo-title, .draft-plan dl > div {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	gap: 8px;
+}
+.draft-plan h2 { font: 700 38px/1.15 Signature,cursive; }
+.draft-plan .demo-title span { color: #814220; font-size: 14px; font-weight: 600; }
+.draft-plan p { margin: 18px 0; min-height: 3lh; }
+.draft-plan dl { width: 100%; margin-bottom: 24px; }
+.draft-plan dl > div { padding-block: 14px; border-block-start: 1px solid #4b3b2533; }
+.draft-plan dd { font: 700 30px/1.1 Signature,cursive; white-space: nowrap; }
+.draft-plan [data-updated=true] dd {
+	background: linear-gradient(-2deg,transparent 15%,#ffd260 15% 48%,transparent 48%);
+}
+.draft-plan button { margin-top: auto; background: #36281b; color: #fff1cf; padding: 10px 18px; border-radius: 8px; }
+.draft-plan button:hover { background: #754021; }
+.draft-plan button svg { width: 18px; }
 .draft.cv #work, .draft.cv #experience { display: block; padding-inline: max(var(--margin), (100vw - 920px)/2); }
 .draft.cv .work-list { display: block; }
 .draft .work-list article + article { margin-top: 32px; }
@@ -338,6 +342,7 @@
 .draft.cv .current-role { position: static; margin-bottom: 42px; }
 .draft .current-role p { max-width: 70ch; }
 .draft.cv footer { text-align: center; }
+.draft.cv footer p { margin-inline: auto; }
 .draft.cv .contact-links { justify-content: center; }
 .draft.cv .contact-links button { min-width: auto; }
 
@@ -360,7 +365,7 @@
 	.draft .spread > div { padding: 24px; }
 }
 @media (max-width: 900px) {
-	.edition.cv :is(#experience,#skills,#work) { grid-template-columns: 1fr; gap: 32px; }
+	.edition.cv :is(#experience,#work) { grid-template-columns: 1fr; gap: 32px; }
 	.edition.cv .current-role { position: static; }
 	.chat.cv .brand { position: static; transform: none; }
 
@@ -442,6 +447,9 @@
 	.deck-tools span { font-size: 14px; }
 	.deck .case-notes div, .field .case-notes div { display: block; }
 	.draft .spread > div { padding: 16px; }
+	.draft-plan h2 { font-size: 31px; }
+	.draft-plan dd { font-size: 24px; }
+	.draft-plan dt { font-size: 14px; }
 	.edition .topics button { font-size: 14px; padding-inline: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -472,6 +480,5 @@
 	.field.preview .field-book article { padding-block: 20px; }
 	.draft.preview .edition-page { gap: 18px; }
 	.draft.preview .intro p { margin-top: 14px; }
-	.draft.preview .draft-plan .case-notes { margin-block: 14px; gap: 10px; }
 	.draft.preview .spread > div { padding-block: 22px; }
 }

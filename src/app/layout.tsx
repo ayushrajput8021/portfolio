@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import { Sora } from 'next/font/google';
 import './globals.css';
 import { siteConfig } from '@/config/site-config';
+import { GITHUB_URL, LINKEDIN_URL } from './utils/constants';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/react';
 import { GoogleAnalytics } from '@next/third-parties/google';
@@ -37,22 +38,14 @@ export default function RootLayout({
 		'@type': 'Person',
 		name: 'Ayush Rajput',
 		url: 'https://ayushrajput.in',
-		jobTitle: 'Full Stack Developer',
-		description:
-			'Full Stack Developer specializing in React, Node.js, TypeScript & Next.js',
-		sameAs: [
-			'https://github.com/ayushrajput',
-			'https://linkedin.com/in/ayushrajput',
-		],
+		jobTitle: 'Full-Stack Product Engineer',
+		description: siteConfig.description,
+		sameAs: [GITHUB_URL, LINKEDIN_URL],
 		knowsAbout: [
-			'JavaScript',
-			'TypeScript',
-			'React',
-			'Node.js',
-			'Next.js',
-			'MongoDB',
-			'PostgreSQL',
-			'Web Development',
+			'TypeScript', 'JavaScript', 'React', 'Next.js', 'React Native', 'Expo',
+			'Node.js', 'NestJS', 'PostgreSQL', 'Redis', 'MongoDB', 'Firebase',
+			'Python', 'FastAPI', 'AI agents', 'Retrieval-augmented generation', 'pgvector',
+			'Azure Functions', 'AWS', 'Docker',
 		],
 	};
 

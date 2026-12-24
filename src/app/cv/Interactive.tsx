@@ -16,11 +16,15 @@ import {
 	GitPullRequest,
 	Rocket,
 	Activity,
+	MessagesSquare,
+	CalendarClock,
+	Smartphone,
+	Workflow,
 } from 'lucide-react';
 import Image from 'next/image';
 import photo from '../images/avatar.jpeg';
-import { GMAIL_URL } from '../utils/constants';
-import { CaseNotes, productCases, evidenceLink } from './ProductCases';
+import { GITHUB_URL, GMAIL_URL } from '../utils/constants';
+import { CaseNotes, productCases } from './ProductCases';
 
 export function MenuButton() {
 	const { open, close, trigger, panel } = useDisclosure();
@@ -65,7 +69,6 @@ export function CopyEmail() {
 
 export function Brief() {
 	const [choice, setChoice] = useState(0);
-	const evidence = evidenceLink(productCases[choice]);
 	const tool = useRef<HTMLDivElement>(null);
 	useEffect(() => {
 		const root = tool.current?.closest<HTMLElement>('.cv');
@@ -89,8 +92,8 @@ export function Brief() {
 					</article>
 				))}
 			</div>
-			<a href={evidence.href}>
-				{evidence.label} <ArrowUpRight />
+			<a href={`#${productCases[choice].id}`}>
+				See what I delivered <ArrowUpRight />
 			</a>
 		</div>
 	);
@@ -164,11 +167,11 @@ const answers = [
 	],
 	[
 		'How do you use AI?',
-		'I’ve connected Gemini to a Telegram bot and built a spam classifier with Python and FastAPI. I’m interested in where AI fits into the rest of a product.',
+		'I built a hotel concierge that searches hotel documents, answers guest questions and asks for confirmation before sending a paid order to staff.',
 	],
 	[
 		'What have you shipped?',
-		'A peer-to-peer charging app on iOS and Android, a backend for field sales teams and a subscription checkout. I also led an Azure to AWS migration.',
+		'I worked on patient and staff apps published on iOS, deployed an elder-care scheduling backend and helped roll out automated feedback surveys in primary care.',
 	],
 	[
 		'How do we start?',
@@ -200,5 +203,108 @@ export function Interview() {
 				)}
 			</div>
 		</div>
+	);
+}
+
+const skills = [
+	{
+		name: 'Coding agents',
+		icon: Workflow,
+		tools: 'Claude Code · MCP · Azure DevOps · Git',
+		title: 'One brief across four codebases',
+		example: [
+			['Code reviews', '224', 'Agent playbook'],
+			['One feature', '4 repos', '4 pull requests'],
+		],
+		story: 'I built coding agents around lessons from 224 past pull requests. In one trial, the agents worked out which changes depended on each other, checked the feature against the brief and opened four pull requests for human review.',
+	},
+	{
+		name: 'Applied AI',
+		icon: MessagesSquare,
+		tools: 'Python · FastAPI · pgvector · Agentic RAG',
+		title: 'What if the only match ranks 11th?',
+		example: [
+			['Top 10 results', 'Rank 11', 'Missed'],
+			['All trips', '≤ 6 days', 'Found'],
+		],
+		story: 'A traveller has six days off. A chatbot reading the top ten results could miss the only trek that fits. I used AI to turn itineraries and price tables into a validated catalogue. My agent filters every trip by date, city and duration with SQL, then checks the original pages for details like meals.',
+	},
+	{
+		name: 'Backend',
+		icon: CalendarClock,
+		tools: 'TypeScript · Node.js · NestJS · PostgreSQL',
+		title: 'Two bookings. One caregiver.',
+		example: [
+			['Office A', '9 am', 'Visit booked'],
+			['Office B', '9 am', 'Slot taken'],
+		],
+		story: 'I reproduced a double booking with two simultaneous requests. Using Prisma and PostgreSQL, I made the second booking wait and recheck the slot before saving. This was one of 13 bugs I found and fixed through integration testing.',
+	},
+	{
+		name: 'Web & mobile',
+		icon: Smartphone,
+		tools: 'React · Next.js · React Native · Expo · Firebase',
+		title: 'The phone went offline mid-visit.',
+		example: [
+			['Voice note', 'Offline', 'Saved on phone'],
+			['Back online', 'Sync', 'Notes sent'],
+		],
+		story: 'I built the caregiver app to hold photos, voice notes and location updates on the phone until it reconnects. It sends them in the order they were captured. A repeated check-in still counts as one visit.',
+	},
+	{
+		name: 'Cloud & tracing',
+		icon: Activity,
+		tools: 'Azure Functions · AWS · Redis · Docker',
+		title: 'Where did the call go wrong?',
+		example: [
+			['Call starts', 'A17', 'Received'],
+			['Next service', 'A17', 'Send failed'],
+		],
+		story: 'I carried a call ID across services so engineers could trace a failed call in Grafana. I added support for sending logs to Loki and converted 1,241 log statements across 47 Azure Functions into searchable fields.',
+	},
+];
+
+export function Skills() {
+	const [selected, select] = useState(0);
+	return (
+		<section id='skills' aria-labelledby='skills-title'>
+			<h2 id='skills-title'>Skills <em>in action</em></h2>
+			<div className='skill-index' role='group' aria-label='Choose a skill to explore'>
+				{skills.map(({ name, icon: Icon, tools }, i) => (
+					<button key={name} aria-pressed={selected === i} onClick={() => select(i)}>
+						<Icon aria-hidden />
+						<span>{name}<small>{tools}</small></span>
+						<ChevronRight aria-hidden />
+					</button>
+				))}
+			</div>
+			<div className='skill-page' aria-live='polite' aria-atomic='true'>
+				{skills.map((skill, i) => (
+					<article key={skill.name} aria-hidden={selected !== i}>
+						<h3>{skill.title}</h3>
+						<div className='skill-sketch' role='group' aria-label='Illustrative example'>
+							{skill.example.map(([from, label, to]) => (
+								<div key={from}>
+									<span>{from}</span>
+									<span className='skill-arrow'>
+										{label}
+										<svg viewBox='0 0 112 18' fill='none' stroke='currentColor' aria-hidden>
+											<path d='M2 12 Q45 4 108 10 M96 2 L109 10 L95 16' strokeLinecap='round' />
+										</svg>
+									</span>
+									<span>{to}</span>
+								</div>
+							))}
+						</div>
+						<p>{skill.story}</p>
+						<small>{skill.tools}</small>
+					</article>
+				))}
+			</div>
+			<div className='skill-links'>
+				<a href={GITHUB_URL + '/codejudge'}>CodeJudge on GitHub <ArrowUpRight /></a>
+				<a href='https://www.npmjs.com/package/node-genie'>Node Genie on npm <ArrowUpRight /></a>
+			</div>
+		</section>
 	);
 }

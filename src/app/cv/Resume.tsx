@@ -3,9 +3,10 @@ import { ArrowDown, ArrowUp, ArrowUpRight, Github, Linkedin, MapPin, Mail } from
 import portrait from '../images/ayush-delhi.webp';
 import photo from '../images/avatar.jpeg';
 import { GITHUB_URL, LINKEDIN_URL, GMAIL_URL } from '../utils/constants';
-import { Brief, Console, Interview, MenuButton, CopyEmail } from './Interactive';
+import { Brief, Console, Interview, MenuButton, CopyEmail, Skills } from './Interactive';
 import { editions, type Edition, type Design } from './designs';
 import { BriefEdition } from './BriefEdition';
+import { productCases } from './ProductCases';
 import './editions.css';
 
 const email = 'mailto:' + GMAIL_URL;
@@ -64,7 +65,7 @@ function Opening({ design }: { design: Design }) {
 					<div className='intro'>
 						<h1>
 							Full-stack <br />
-							AI engineer.
+							product engineer.
 						</h1>
 						<p>
 							I’m Ayush Rajput. I take a founder’s brief, build the product and stay responsible for it
@@ -87,21 +88,21 @@ function Opening({ design }: { design: Design }) {
 					<div className='intro'>
 						<h1>
 							Full-stack <br />
-							AI engineer.
+							product engineer.
 						</h1>
 						<p>
-							At IntelliSQR, I turn user feedback into changes across mobile, backend and cloud
-							infrastructure. I stay responsible for them in production.
+							I have <strong>{experienceDuration(new Date())} of experience</strong> building web and mobile apps.
+							I’ve worked with founders on five products, from home care to hotel services.
 						</p>
 						<Explore>See my work</Explore>
 					</div>
 					<Brief />
 					<div className='facts'>
 						<p>
-							Company <strong>IntelliSQR</strong>
+							Freelance work <strong>5 products</strong>
 						</p>
 						<p>
-							Experience <strong>{experienceDuration(new Date())}</strong>
+							Specialty <strong>Web &amp; mobile</strong>
 						</p>
 						<p>
 							Based in <strong>New Delhi</strong>
@@ -118,7 +119,7 @@ function Opening({ design }: { design: Design }) {
 							to production.
 						</h1>
 						<p>
-							I’m Ayush, a full-stack AI engineer. Here’s how I own a feature from the first founder call
+							I’m Ayush, a full-stack product engineer. Here’s how I own a feature from the first founder call
 							through release.
 						</p>
 						<Explore>Explore my work</Explore>
@@ -135,7 +136,7 @@ function Opening({ design }: { design: Design }) {
 							in a minute.
 						</h1>
 						<p>
-							I’m Ayush, a full-stack AI engineer in Delhi. Pick a question to see what I can take off a
+							I’m Ayush, a full-stack product engineer in Delhi. Pick a question to see what I can take off a
 							founder’s plate.
 						</p>
 						<Explore>Read my résumé</Explore>
@@ -155,7 +156,7 @@ function Opening({ design }: { design: Design }) {
 						What’s the feature you keep putting off because you’d have to manage the whole thing yourself?
 					</p>
 					<p>
-						I’m Ayush, a full-stack AI engineer. Tell me where your users get stuck. I’ll scope a first
+						I’m Ayush, a full-stack product engineer. Tell me where your users get stuck. I’ll scope a first
 						version with you, write the code and stay responsible for it after launch.
 					</p>
 					<div className='signoff'>
@@ -167,99 +168,26 @@ function Opening({ design }: { design: Design }) {
 	}
 }
 
-const work = [
+const experience = [
 	[
-		'Product decisions',
-		'When a founder brings me feedback, my first job is to narrow it down. What should a user be able to do when we ship? What can wait?',
-	],
-	[
-		'Mobile delivery',
-		'I built a React Native app where drivers can share and find EV chargers. I took it through release on both the App Store and Google Play.',
+		'Dec 2025 – Present',
+		'Full Stack Developer, QuantumLoop Technologies',
+		'I help define business requirements and build features for QuantumLoop’s upcoming consultation tool for NHS practices.',
 	],
 	[
-		'Cloud migration',
-		'I led a move from Azure to AWS. I set up compute on EC2 and Lambda, with S3 for storage and CloudFront for delivery.',
+		'2026 · Freelance',
+		'Full Stack Developer, Parangat Technologies',
+		'I worked on six mobile apps across five products. For a women’s health app, I built a voice assistant that turns one English or Hinglish recording into daily entries the user can review, save and undo.',
 	],
-];
-
-// Keep employment records shared. Frame the same three projects in the voice of each edition.
-const workByEdition: Record<Edition, string[][]> = {
-	field: [
-		[
-			'Subscriptions',
-			'I integrated Razorpay for monthly subscriptions and used the WhatsApp API to automate replies to customers.',
-		],
-		[
-			'Mobile releases',
-			'I built a React Native app for sharing and finding EV chargers, then took it through review on the App Store and Google Play.',
-		],
-		[
-			'Cloud migration',
-			'I led a move from Azure to AWS, setting up EC2 and Lambda for compute, S3 for storage and CloudFront for delivery.',
-		],
-	],
-	lab: [
-		[
-			'Recurring payments',
-			'I built the e-commerce backend in Node.js and PostgreSQL and connected it to Razorpay for monthly billing.',
-		],
-		[
-			'iOS and Android',
-			'I built an EV charger-sharing app in React Native and shipped it to the App Store and Google Play.',
-		],
-		['Azure to AWS', 'I led the migration and configured EC2, Lambda, S3 and CloudFront.'],
-	],
-	chat: [
-		[
-			'What did you build for e-commerce?',
-			'I built the backend in Node.js and PostgreSQL. I integrated Razorpay for monthly subscriptions and automated customer replies through WhatsApp.',
-		],
-		[
-			'Have you shipped mobile?',
-			'Yes. I built a React Native app that helps drivers share EV chargers. I also handled both the App Store and Google Play releases.',
-		],
-		[
-			'And infrastructure?',
-			'I led an Azure to AWS migration. I set up the compute layer on EC2 and Lambda, with S3 and CloudFront for files and delivery.',
-		],
-	],
-	deck: [
-		[
-			'Payments',
-			'I added monthly billing through Razorpay to an e-commerce platform and automated customer replies through WhatsApp.',
-		],
-		[
-			'Mobile',
-			'I built an EV charging app in React Native and shipped it on the App Store and Google Play.',
-		],
-		['Cloud', 'I led the move from Azure to AWS and set up EC2, Lambda, S3 and CloudFront.'],
-	],
-	draft: [
-		[
-			'Moving from Azure to AWS',
-			'I led the migration. I set up EC2 and Lambda to run the application, S3 to store files and CloudFront to deliver them.',
-		],
-		[
-			'Monthly billing',
-			'I integrated Razorpay subscriptions into an e-commerce platform and connected the WhatsApp API to automate replies to customers.',
-		],
-		[
-			'Deploying services on Azure',
-			'I set up a CI/CD pipeline to deploy Docker containers to an Azure VM and configured Nginx to route requests to each service.',
-		],
-	],
-};
-
-const employment = [
 	[
-		'Jun 2025 to present',
+		'Promoted Jun 2025',
 		'Full Stack Developer, IntelliSQR',
-		'I designed the PostgreSQL schema and built the Node.js backend for a field team to manage leads, track sales and access training material.',
+		'I published an EV charger-sharing app on iOS and Android, built the backend for a field sales team and led a migration from Azure to AWS.',
 	],
 	[
 		'Jun 2024 to Jun 2025',
 		'Associate Full Stack Developer, IntelliSQR',
-		'I built the Node.js and PostgreSQL backend for an e-commerce platform and managed its deployment on Azure.',
+		'I built an e-commerce backend with Razorpay subscriptions and WhatsApp replies, then deployed it on Azure with Docker and Nginx.',
 	],
 ];
 
@@ -276,16 +204,15 @@ const contracts = [
 	],
 ];
 
-function Work({ edition, brief }: { edition?: Edition; brief: boolean }) {
-	const examples = brief ? workByEdition[edition ?? 'field'] : work;
+function Work({ edition }: { edition?: Edition }) {
 	return (
 		<section id='work'>
-			<h2>{edition ? editions[edition].work : 'What I’ve owned'}</h2>
+			<h2>{edition ? editions[edition].work : 'What I delivered'}</h2>
 			<div className='work-list'>
-				{examples.map(([name, body]) => (
-					<article key={name} data-reveal='rise'>
-						<h3>{name}</h3>
-						<p>{body}</p>
+				{productCases.map(({ id, noteTitle, note }) => (
+					<article id={id} key={id} data-reveal='rise'>
+						<h3>{noteTitle}</h3>
+						<p>{note}</p>
 					</article>
 				))}
 			</div>
@@ -293,7 +220,7 @@ function Work({ edition, brief }: { edition?: Edition; brief: boolean }) {
 	);
 }
 
-function RoleList({ roles, reveal = false }: { roles: typeof employment; reveal?: boolean }) {
+function RoleList({ roles, reveal = false }: { roles: typeof experience; reveal?: boolean }) {
 	return (
 		<ol>
 			{roles.map(([date, role, body]) => (
@@ -310,15 +237,13 @@ function RoleList({ roles, reveal = false }: { roles: typeof employment; reveal?
 }
 
 function Experience({ heading = 'Experience', brief }: { heading?: string; brief?: boolean }) {
-	const history = brief ? employment : [employment[0], ...contracts, employment[1]];
+	const history = brief ? experience : [...experience, ...contracts];
 	return (
 		<section id='experience'>
 			<div className='current-role'>
 				<h2>{heading}</h2>
 				<p>
-					I joined IntelliSQR as an associate developer in June 2024. Today I work directly with our founder
-					to decide which problems to solve. I build and deploy each change, then review user feedback to
-					see how it worked.
+					I started in e-commerce in 2024. Today I work full-time on healthcare software at QuantumLoop and freelance with founders.
 				</p>
 				<a href={LINKEDIN_URL}>
 					View LinkedIn <ArrowUpRight />
@@ -328,7 +253,7 @@ function Experience({ heading = 'Experience', brief }: { heading?: string; brief
 				<RoleList roles={history} reveal />
 				{brief && (
 					<details className='contract-history'>
-						<summary>Additional contract experience</summary>
+						<summary>Earlier freelance work</summary>
 						<RoleList roles={contracts} />
 					</details>
 				)}
@@ -337,48 +262,11 @@ function Experience({ heading = 'Experience', brief }: { heading?: string; brief
 	);
 }
 
-function Skills({ heading = 'Applied AI' }: { heading?: string }) {
-	return (
-		<section id='skills'>
-			<div>
-				<h2>{heading}</h2>
-				<p>
-					I connected Gemini to a Telegram bot that explains algorithms. For email filtering, I built a
-					classifier and served it through a FastAPI endpoint.
-				</p>
-				<a href={GITHUB_URL + '/EducatedJokerBot'}>
-					Gemini for Telegram <ArrowUpRight />
-				</a>
-				<a href={GITHUB_URL + '/spam-email'}>
-					Spam classifier <ArrowUpRight />
-				</a>
-			</div>
-			<dl>
-				<div data-reveal='settle'>
-					<dt>AI &amp; APIs</dt>
-					<dd>Gemini API, Python, FastAPI</dd>
-				</div>
-				<div data-reveal='settle'>
-					<dt>Interfaces</dt>
-					<dd>React, Next.js, React Native, TypeScript</dd>
-				</div>
-				<div data-reveal='settle'>
-					<dt>Backend</dt>
-					<dd>Node.js, PostgreSQL, MongoDB, Redis</dd>
-				</div>
-				<div data-reveal='settle'>
-					<dt>Deployment</dt>
-					<dd>AWS, Azure, Docker, Nginx, CI/CD</dd>
-				</div>
-			</dl>
-		</section>
-	);
-}
-
-function Contact({ heading = 'What are you building?' }: { heading?: string }) {
+function Contact() {
 	return (
 		<footer id='contact'>
-			<h2>{heading}</h2>
+			<h2>What are you building?</h2>
+			<p>Send me a rough idea, a sketch or a problem your users keep running into.</p>
 			<div className='contact-links'>
 				<a href={email}>
 					<Mail />
@@ -437,10 +325,10 @@ export default function Resume({
 						</div>
 					</div>
 				</section>
-				<Work edition={edition} brief={design === 'brief'} />
+				<Work edition={edition} />
 				{design === 'console' || edition === 'lab' ? (
 					<>
-						<Skills heading={edition && 'Tools & code'} />
+						<Skills />
 						<Experience brief={design === 'brief'} />
 					</>
 				) : (
@@ -449,11 +337,11 @@ export default function Resume({
 							brief={design === 'brief'}
 							heading={edition === 'chat' ? 'Where have I worked?' : undefined}
 						/>
-						<Skills heading={edition === 'chat' ? 'Can I see the code?' : undefined} />
+						<Skills />
 					</>
 				)}
 			</main>
-			<Contact heading={design === 'brief' ? 'Get in touch' : undefined} />
+			<Contact />
 		</div>
 	);
 }
