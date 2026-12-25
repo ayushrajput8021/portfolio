@@ -258,6 +258,21 @@
 	outline: 3px solid currentColor;
 	outline-offset: 3px;
 }
+.cv .skip-link {
+	position: fixed;
+	top: 8px;
+	left: 12px;
+	z-index: 10;
+	padding: 10px 16px;
+	background: var(--paper);
+	color: var(--accent);
+}
+.cv .skip-link:not(:focus) {
+	transform: translateY(-150%);
+}
+.cv main, .cv main :focus-visible {
+	scroll-margin-top: calc(var(--head) + 8px);
+}
 .cv a:hover {
 	color: var(--accent);
 }
@@ -421,6 +436,7 @@
 	margin-top: 10px;
 	font-size: 15px;
 }
+.cv .work-links:empty { display: none; }
 .cv .work-links a { color: var(--accent); }
 .cv .work-links a:hover { text-decoration: underline; }
 .cv .work-links svg { width: 16px; }

@@ -2,13 +2,12 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { Sora } from 'next/font/google';
 import './globals.css';
-import { siteConfig } from '@/config/site-config';
+import { BASE_URL, siteConfig } from '@/config/site-config';
 import { GITHUB_URL, LINKEDIN_URL } from './utils/constants';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/react';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { ThemeProvider } from 'next-themes';
-import AnalyticsProvider from './components/AnalyticsProvider';
 
 const nunito = localFont({
 	src: './fonts/Nunito-Regular.woff2',
@@ -16,6 +15,7 @@ const nunito = localFont({
 	style: 'normal',
 	variable: '--font-nunito',
 	display: 'swap',
+	preload: false,
 });
 
 // Bold geometric display face for headlines.
@@ -24,6 +24,7 @@ const sora = Sora({
 	weight: ['500', '600', '700', '800'],
 	variable: '--font-display',
 	display: 'swap',
+	preload: false,
 });
 
 export const metadata: Metadata = siteConfig;
@@ -37,13 +38,13 @@ export default function RootLayout({
 		'@context': 'https://schema.org',
 		'@type': 'Person',
 		name: 'Ayush Rajput',
-		url: 'https://ayushrajput.in',
+		url: BASE_URL,
 		jobTitle: 'Full-Stack Product Engineer',
 		description: siteConfig.description,
 		sameAs: [GITHUB_URL, LINKEDIN_URL],
 		knowsAbout: [
 			'TypeScript', 'JavaScript', 'React', 'Next.js', 'React Native', 'Expo',
-			'Node.js', 'NestJS', 'PostgreSQL', 'Redis', 'MongoDB', 'Firebase',
+			'Node.js', 'NestJS', 'PostgreSQL', 'Redis', 'Firebase',
 			'Python', 'FastAPI', 'AI agents', 'Retrieval-augmented generation', 'pgvector',
 			'Azure Functions', 'AWS', 'Docker',
 		],
@@ -66,7 +67,7 @@ export default function RootLayout({
 					enableSystem={false}
 					enableColorScheme
 				>
-					<AnalyticsProvider>{children}</AnalyticsProvider>
+					{children}
 				</ThemeProvider>
 				<Analytics />
 				<SpeedInsights />

@@ -8,4 +8,4 @@ Disallow: /admin/
 Disallow: /api/
 
 # Sitemap
-Sitemap: https://ayushrajput.in/sitemap.xml
+Sitemap: https://www.ayushrajput.in/sitemap.xml

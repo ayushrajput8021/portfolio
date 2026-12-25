@@ -286,7 +286,6 @@
 /* Notebook: a work sample paired with an investigation. */
 .edition.draft { --body: 'Public Sans',sans-serif; --display: Lora,serif; --radius-2: 10px; }
 .draft.cv .brand { font: 700 32px Signature,cursive; }
-.draft.cv .brand img { display: none; }
 .edition.draft.cv header .touch { background: none; color: var(--accent); padding: 0 4px; }
 .edition.draft.cv header .touch:hover { color: var(--ink); }
 .draft .edition-page { grid-template-columns: 1fr; gap: 32px; justify-items: center; }
@@ -446,7 +445,7 @@
 	.draft .spread > div { padding: 20px; }
 	.draft .topics button { flex: 1 1 auto; padding: 0 2px; }
 	.draft .examples { margin: 14px 0 6px; }
-	.draft .example p:last-child { display: none; }
+	.draft .example p:first-of-type { display: none; }
 	.draft-plan p { margin: 10px 0; }
 	.draft-plan dl { margin-bottom: 12px; }
 	.draft-plan dl > div { padding-block: 8px; }

@@ -24,11 +24,11 @@ function experienceDuration(today: Date) {
 		.join(' and ');
 }
 
-function Header({ design }: { design: Design }) {
+function Header({ design, edition }: { design: Design; edition?: Edition }) {
 	return (
 		<header>
 			<a href='#hero' className='brand'>
-				{design !== 'portrait' && design !== 'letter' && (
+				{design !== 'portrait' && design !== 'letter' && edition !== 'draft' && (
 					<Image src={photo} alt='' width={42} priority height={42} />
 				)}
 				Ayush Rajput
@@ -177,7 +177,7 @@ const experience = [
 	[
 		'2026 · Freelance',
 		'Full Stack Developer, Parangat Technologies',
-		'Through Parangat, I contributed to six mobile apps across five products. For a women’s health app, I built a voice assistant that turns a recording in English or Hinglish into entries the user can review, save and undo.',
+		'Across five projects, I built mobile apps and backend services and handled app releases. For a women’s health app, I built a voice assistant that turns a recording in English or Hinglish into entries the user can review, save and undo.',
 	],
 	[
 		'Promoted Jun 2025',
@@ -208,9 +208,9 @@ function Work({ edition }: { edition?: Edition }) {
 	return (
 		<section id='work'>
 			<h2>{edition ? editions[edition].work : 'What I delivered'}</h2>
-			<p>Selected freelance work through Parangat Technologies in 2026.</p>
+			<p>Selected freelance projects through Parangat Technologies in 2026.</p>
 			<div className='work-list'>
-				{productCases.map(({ id, product, status, stack, note, links }) => (
+				{productCases.map(({ id, product, status, stack, note, links, attribution }) => (
 					<article id={id} key={id} data-reveal='rise'>
 						<div>
 							<h3>{product}</h3>
@@ -219,6 +219,7 @@ function Work({ edition }: { edition?: Edition }) {
 						</div>
 						<div>
 							<p>{note}</p>
+							{attribution && <span className='work-status'>{attribution}</span>}
 							<div className='work-links'>
 								{links.map(([label, href]) => (
 									<a key={href} href={href}>{label} <ArrowUpRight aria-hidden /></a>
@@ -255,7 +256,7 @@ function Experience({ heading = 'Experience', brief }: { heading?: string; brief
 			<div className='current-role'>
 				<h2>{heading}</h2>
 				<p>
-					I started in e-commerce in 2024. Today I work full-time on healthcare software at QuantumLoop and freelance with founders.
+					I started in e-commerce in 2024. Today I work full-time on healthcare software at QuantumLoop. Alongside that role, I took on freelance projects through Parangat Technologies.
 				</p>
 				<a href={LINKEDIN_URL}>
 					View LinkedIn <ArrowUpRight />
@@ -313,8 +314,9 @@ export default function Resume({
 	return (
 		<div className={'cv ' + design + (edition ? ' edition ' + edition : '') + (preview ? ' preview' : '')}>
 			<div id='hero' />
-			<Header design={design} />
-			<main>
+			<a className='skip-link' href='#main-content'>Skip to content</a>
+			<Header design={design} edition={edition} />
+			<main id='main-content' tabIndex={-1}>
 				<section className='opening' aria-label='Introduction'>
 					<div className='composition'>
 						{edition ? (

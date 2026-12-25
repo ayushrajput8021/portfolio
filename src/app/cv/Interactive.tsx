@@ -302,7 +302,7 @@ export function Skills() {
 				))}
 			</div>
 			<div className='skill-links'>
-				<a href={GITHUB_URL + '/codejudge'}>CodeJudge · Coding practice <ArrowUpRight /></a>
+				<a href={GITHUB_URL + '/codejudge'}>CodeJudge · Multi-language code runner <ArrowUpRight /></a>
 				<a href='https://www.npmjs.com/package/node-genie'>Node Genie · Node.js starter CLI <ArrowUpRight /></a>
 			</div>
 		</section>

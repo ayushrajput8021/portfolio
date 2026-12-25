@@ -11,8 +11,7 @@ import {
 	paletteProps,
 } from '../designs';
 import Resume from '../Resume';
-import photo from '@/app/images/avatar.jpeg';
-import portrait from '@/app/images/ayush-delhi.webp';
+import { siteConfig } from '@/config/site-config';
 
 type Props = { params: { design: string }; searchParams: { edition?: string; palette?: string } };
 
@@ -32,7 +31,7 @@ export function generateMetadata({ params }: Props): Metadata {
 			description,
 			url,
 			type: 'profile',
-			images: [params.design === 'brief' ? photo.src : portrait.src],
+			images: siteConfig.openGraph?.images,
 		},
 	};
 }

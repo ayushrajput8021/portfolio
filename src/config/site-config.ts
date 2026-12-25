@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import { title, description } from '../app/cv/designs';
 
-const PREVIEW_IMAGE_URL =
-	'https://res.cloudinary.com/db9eklbab/image/upload/v1762706447/Mine-ghibili_agnsvw.png';
-const BASE_URL = 'https://ayushrajput.in';
+export const BASE_URL = 'https://www.ayushrajput.in';
 
 export const siteConfig: Metadata = {
 	title,
@@ -25,10 +23,6 @@ export const siteConfig: Metadata = {
 			'max-snippet': -1,
 		},
 	},
-	verification: {
-		google: 'your-google-verification-code', // Add your Google Search Console verification code
-	},
-
 	openGraph: {
 		title,
 		description,
@@ -38,7 +32,7 @@ export const siteConfig: Metadata = {
 		type: 'website',
 		images: [
 			{
-				url: PREVIEW_IMAGE_URL,
+				url: '/cv/portfolio.png',
 				width: 1200,
 				height: 630,
 				alt: title,
