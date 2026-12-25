@@ -92,7 +92,7 @@ function Opening({ design }: { design: Design }) {
 						</h1>
 						<p>
 							I have <strong>{experienceDuration(new Date())} of experience</strong> building web and mobile apps.
-							I’ve worked with founders on five products, from home care to hotel services.
+							My freelance work includes two published iOS apps for clinics and an AI concierge for a hotel pilot.
 						</p>
 						<Explore>See my work</Explore>
 					</div>
@@ -172,12 +172,12 @@ const experience = [
 	[
 		'Dec 2025 – Present',
 		'Full Stack Developer, QuantumLoop Technologies',
-		'I help define business requirements and build features for QuantumLoop’s upcoming consultation tool for NHS practices.',
+		'I help define requirements and build features for QuantumLoop’s upcoming NHS consultation tool, including patient identity checks before staff send messages.',
 	],
 	[
 		'2026 · Freelance',
 		'Full Stack Developer, Parangat Technologies',
-		'I worked on six mobile apps across five products. For a women’s health app, I built a voice assistant that turns one English or Hinglish recording into daily entries the user can review, save and undo.',
+		'Through Parangat, I contributed to six mobile apps across five products. For a women’s health app, I built a voice assistant that turns a recording in English or Hinglish into entries the user can review, save and undo.',
 	],
 	[
 		'Promoted Jun 2025',
@@ -185,7 +185,7 @@ const experience = [
 		'I published an EV charger-sharing app on iOS and Android, built the backend for a field sales team and led a migration from Azure to AWS.',
 	],
 	[
-		'Jun 2024 to Jun 2025',
+		'Jun 2024 – Jun 2025',
 		'Associate Full Stack Developer, IntelliSQR',
 		'I built an e-commerce backend with Razorpay subscriptions and WhatsApp replies, then deployed it on Azure with Docker and Nginx.',
 	],
@@ -193,12 +193,12 @@ const experience = [
 
 const contracts = [
 	[
-		'Jan to Aug 2025',
+		'Jan – Aug 2025',
 		'Freelance developer',
 		'I moved a PostgreSQL application to Drizzle ORM and reworked React and Node.js code to handle larger datasets.',
 	],
 	[
-		'Oct 2024 to Jan 2025',
+		'Oct 2024 – Jan 2025',
 		'Upwork developer',
 		'I took a financial dashboard from Figma to a working React and Node.js app, deployed it on the client’s VM and wrote the handover guide.',
 	],
@@ -208,11 +208,23 @@ function Work({ edition }: { edition?: Edition }) {
 	return (
 		<section id='work'>
 			<h2>{edition ? editions[edition].work : 'What I delivered'}</h2>
+			<p>Selected freelance work through Parangat Technologies in 2026.</p>
 			<div className='work-list'>
-				{productCases.map(({ id, noteTitle, note }) => (
+				{productCases.map(({ id, product, status, stack, note, links }) => (
 					<article id={id} key={id} data-reveal='rise'>
-						<h3>{noteTitle}</h3>
-						<p>{note}</p>
+						<div>
+							<h3>{product}</h3>
+							<span className='work-status'>{status}</span>
+							<span className='work-status'>{stack}</span>
+						</div>
+						<div>
+							<p>{note}</p>
+							<div className='work-links'>
+								{links.map(([label, href]) => (
+									<a key={href} href={href}>{label} <ArrowUpRight aria-hidden /></a>
+								))}
+							</div>
+						</div>
 					</article>
 				))}
 			</div>
@@ -252,8 +264,8 @@ function Experience({ heading = 'Experience', brief }: { heading?: string; brief
 			<div className='role-history'>
 				<RoleList roles={history} reveal />
 				{brief && (
-					<details className='contract-history'>
-						<summary>Earlier freelance work</summary>
+					<details className='contract-history' open>
+						<summary>Other freelance work</summary>
 						<RoleList roles={contracts} />
 					</details>
 				)}
@@ -266,7 +278,7 @@ function Contact() {
 	return (
 		<footer id='contact'>
 			<h2>What are you building?</h2>
-			<p>Send me a rough idea, a sketch or a problem your users keep running into.</p>
+			<p>Send me a sketch, a problem or a rough brief. Include your timeline so I can tell you where I can help and when I’m available.</p>
 			<div className='contact-links'>
 				<a href={email}>
 					<Mail />

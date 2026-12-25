@@ -408,6 +408,22 @@
 .cv .work-list article {
 	scroll-margin-top: calc(var(--head) + 16px);
 }
+.cv .work-status {
+	display: block;
+	margin-top: 6px;
+	font-size: 15px;
+	line-height: 1.45;
+}
+.cv .work-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 24px;
+	margin-top: 10px;
+	font-size: 15px;
+}
+.cv .work-links a { color: var(--accent); }
+.cv .work-links a:hover { text-decoration: underline; }
+.cv .work-links svg { width: 16px; }
 .cv .work-list {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
@@ -470,7 +486,8 @@
 }
 .cv .skill-index button svg:first-child { width: 23px; height: 23px; }
 .cv .skill-index button svg:last-child { margin-left: auto; opacity: 0; }
-.cv .skill-index button:is([aria-pressed=true], :hover, :focus-visible) { color: var(--accent); }
+.cv .skill-index button:is([aria-pressed=true], :focus-visible) { color: var(--accent); }
+.cv .skill-index button[aria-pressed=false]:hover small { opacity: 1; }
 .cv .skill-index button[aria-pressed=true] { border-color: currentColor; }
 .cv .skill-index button[aria-pressed=true] svg:last-child { opacity: 1; }
 .cv .skill-index small, .cv .skill-page small {

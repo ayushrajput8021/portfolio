@@ -336,9 +336,18 @@
 .draft-plan button svg { width: 18px; }
 .draft.cv #work, .draft.cv #experience { display: block; padding-inline: max(var(--margin), (100vw - 920px)/2); }
 .draft.cv .work-list { display: block; }
-.draft .work-list article + article { margin-top: 32px; }
+.draft.cv .work-list article {
+	border-top: 1px solid var(--line);
+	padding-top: 26px;
+}
+.draft .work-list article + article { margin-top: 26px; }
 .draft .work-list p { max-width: 70ch; }
 .draft .work-list h3 { color: var(--accent); font: 700 36px Signature,cursive; }
+.draft .work-status { color: var(--muted); }
+@media (min-width: 741px) {
+	.draft.cv .work-list article { display: grid; grid-template-columns: 28% 1fr; gap: 5%; }
+	.draft.cv .work-list article p { margin: 0; }
+}
 .draft.cv .current-role { position: static; margin-bottom: 42px; }
 .draft .current-role p { max-width: 70ch; }
 .draft.cv footer { text-align: center; }
@@ -436,6 +445,11 @@
 	.draft .draft-plan { border-radius: 0 0 14px 14px; }
 	.draft .spread > div { padding: 20px; }
 	.draft .topics button { flex: 1 1 auto; padding: 0 2px; }
+	.draft .examples { margin: 14px 0 6px; }
+	.draft .example p:last-child { display: none; }
+	.draft-plan p { margin: 10px 0; }
+	.draft-plan dl { margin-bottom: 12px; }
+	.draft-plan dl > div { padding-block: 8px; }
 }
 @media (max-width: 380px) {
 	.edition.cv .touch svg { display: none; }

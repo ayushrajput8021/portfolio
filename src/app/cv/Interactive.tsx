@@ -208,6 +208,39 @@ export function Interview() {
 
 const skills = [
 	{
+		name: 'Backend',
+		icon: CalendarClock,
+		tools: 'NestJS · Prisma · PostgreSQL',
+		title: 'Two bookings. One caregiver.',
+		example: [
+			['Office A', '9 am', 'Visit booked'],
+			['Office B', '9 am', 'Slot taken'],
+		],
+		story: 'I reproduced a double booking with two simultaneous requests. I used PostgreSQL advisory locks to make the second request wait, then recheck both the caregiver’s and the client’s calendars. This was one of 13 bugs I found and fixed through integration testing.',
+	},
+	{
+		name: 'Applied AI',
+		icon: MessagesSquare,
+		tools: 'Python · FastAPI · PostgreSQL · pgvector',
+		title: 'What if the only match ranks 11th?',
+		example: [
+			['Top 10 results', 'Rank 11', 'Missed'],
+			['All trips', '≤ 6 days', 'Found'],
+		],
+		story: 'A traveller has six days off. A chatbot reading the top ten results could miss the only trek that fits. I used Claude to turn tour pages into a catalogue and checked each entry against a common format. My agent filters trips by date, city and duration in SQL before looking up details like meals.',
+	},
+	{
+		name: 'Web & mobile',
+		icon: Smartphone,
+		tools: 'React Native · Expo · TypeScript',
+		title: 'The phone went offline mid-visit.',
+		example: [
+			['Voice note', 'Offline', 'Saved on phone'],
+			['Back online', 'Sync', 'Notes sent'],
+		],
+		story: 'A caregiver can record a voice note offline. I built the app to send saved notes and photos in order when the phone reconnects. The family gets a short WhatsApp summary. A repeated check-in still counts as one visit.',
+	},
+	{
 		name: 'Coding agents',
 		icon: Workflow,
 		tools: 'Claude Code · MCP · Azure DevOps · Git',
@@ -216,45 +249,12 @@ const skills = [
 			['Code reviews', '224', 'Agent playbook'],
 			['One feature', '4 repos', '4 pull requests'],
 		],
-		story: 'I built coding agents around lessons from 224 past pull requests. In one trial, the agents worked out which changes depended on each other, checked the feature against the brief and opened four pull requests for human review.',
+		story: 'I turned review comments from 224 team pull requests into a playbook for coding agents. In one trial, the agents worked out which changes depended on each other, checked the feature against the brief and opened four pull requests for human review.',
 	},
 	{
-		name: 'Applied AI',
-		icon: MessagesSquare,
-		tools: 'Python · FastAPI · pgvector · Agentic RAG',
-		title: 'What if the only match ranks 11th?',
-		example: [
-			['Top 10 results', 'Rank 11', 'Missed'],
-			['All trips', '≤ 6 days', 'Found'],
-		],
-		story: 'A traveller has six days off. A chatbot reading the top ten results could miss the only trek that fits. I used AI to turn itineraries and price tables into a validated catalogue. My agent filters every trip by date, city and duration with SQL, then checks the original pages for details like meals.',
-	},
-	{
-		name: 'Backend',
-		icon: CalendarClock,
-		tools: 'TypeScript · Node.js · NestJS · PostgreSQL',
-		title: 'Two bookings. One caregiver.',
-		example: [
-			['Office A', '9 am', 'Visit booked'],
-			['Office B', '9 am', 'Slot taken'],
-		],
-		story: 'I reproduced a double booking with two simultaneous requests. Using Prisma and PostgreSQL, I made the second booking wait and recheck the slot before saving. This was one of 13 bugs I found and fixed through integration testing.',
-	},
-	{
-		name: 'Web & mobile',
-		icon: Smartphone,
-		tools: 'React · Next.js · React Native · Expo · Firebase',
-		title: 'The phone went offline mid-visit.',
-		example: [
-			['Voice note', 'Offline', 'Saved on phone'],
-			['Back online', 'Sync', 'Notes sent'],
-		],
-		story: 'I built the caregiver app to hold photos, voice notes and location updates on the phone until it reconnects. It sends them in the order they were captured. A repeated check-in still counts as one visit.',
-	},
-	{
-		name: 'Cloud & tracing',
+		name: 'Cloud & logging',
 		icon: Activity,
-		tools: 'Azure Functions · AWS · Redis · Docker',
+		tools: 'Azure Functions · Grafana · Loki',
 		title: 'Where did the call go wrong?',
 		example: [
 			['Call starts', 'A17', 'Received'],
@@ -302,8 +302,8 @@ export function Skills() {
 				))}
 			</div>
 			<div className='skill-links'>
-				<a href={GITHUB_URL + '/codejudge'}>CodeJudge on GitHub <ArrowUpRight /></a>
-				<a href='https://www.npmjs.com/package/node-genie'>Node Genie on npm <ArrowUpRight /></a>
+				<a href={GITHUB_URL + '/codejudge'}>CodeJudge · Coding practice <ArrowUpRight /></a>
+				<a href='https://www.npmjs.com/package/node-genie'>Node Genie · Node.js starter CLI <ArrowUpRight /></a>
 			</div>
 		</section>
 	);

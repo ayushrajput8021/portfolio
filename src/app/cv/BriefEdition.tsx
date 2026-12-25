@@ -185,7 +185,7 @@ function Deck({ index, choose, experience }: Choice) {
 					<br /> <em>work.</em>
 				</h1>
 				<p>
-					I’m a product engineer in New Delhi with <strong>{experience} of experience</strong>. Here are three products I built with founders.
+					I’m a product engineer in New Delhi with <strong>{experience} of experience</strong>. Here are three products I worked on through Parangat.
 				</p>
 				<a href='#experience' className='action'>
 					View experience <ArrowDownRight />
@@ -229,8 +229,8 @@ function Notebook(props: Choice) {
 					Full-stack <em>product engineer.</em>
 				</h1>
 				<p>
-					I’m Ayush. I’ve spent <strong>{props.experience}</strong> building web and mobile apps.
-					I’ve worked with founders on five products, including a clinic queue and an AI concierge.
+					I’m Ayush Rajput. I’ve spent {props.experience} building web and mobile apps,
+					including <strong>two iOS apps for clinics</strong> and an AI concierge for a hotel pilot.
 				</p>
 			</div>
 			<div className='spread' data-ui>
